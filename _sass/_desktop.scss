@@ -8,32 +8,56 @@
   background-position: 0 0, 3px 3px;
   display: flex;
   flex-direction: column;
+  // The desktop is exactly one screen tall; pages scroll inside their window
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
   padding-top: $menubar-height;
+
+  // On very short screens (a phone turned sideways) the desktop scrolls
+  // instead, so the window keeps a usable height
+  @media (max-height: 460px) {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
 }
 
 .desktop-main {
-  flex: 1 0 auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: $window-max + 48px;
   margin: 0 auto;
-  padding: 40px 24px 32px;
+  padding: 28px 24px 24px;
 
   @media (max-width: $bp-small) {
-    padding: 20px 12px 24px;
+    padding: 12px 10px 10px;
+  }
+
+  @media (max-height: 460px) {
+    flex: none;
   }
 }
 
 .desktop-main-centered {
-  display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(100vh - #{$menubar-height});
+  overflow-y: auto;
 }
 
 // Desktop icons (social links). A column on the right on wide screens,
 // a row under the window on smaller ones.
 .desktop-footer {
-  padding: 0 12px 32px;
+  flex: none;
+  padding: 0 12px 16px;
+
+  @media (max-width: $bp-small) {
+    padding-bottom: 10px;
+  }
 }
 
 .desktop-icons {
@@ -43,14 +67,14 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 18px;
+  gap: 4px 10px;
 
   @media (min-width: $bp-wide) {
     position: fixed;
     top: $menubar-height + 28px;
     right: 24px;
     flex-direction: column;
-    gap: 18px;
+    gap: 12px;
   }
 }
 
@@ -58,8 +82,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  width: 84px;
+  gap: 3px;
+  width: 64px;
   padding: 4px 0;
   border: 0;
   background: none;
@@ -70,8 +94,8 @@
   -webkit-tap-highlight-color: transparent;
 
   .pixel-icon {
-    width: 40px;
-    height: 40px;
+    width: 28px;
+    height: 28px;
     transform-origin: 50% 100%;
     transition: transform var(--t-med) var(--ease-spring);
   }
@@ -101,9 +125,9 @@
 
 .desktop-icon-label {
   font-family: $font-chrome;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.2;
-  padding: 1px 4px;
+  padding: 1px 3px;
   background: var(--paper);
   color: var(--ink);
   transition: background-color var(--t-fast) linear, color var(--t-fast) linear;
@@ -117,7 +141,8 @@
 
 // The icon a closed home window leaves behind
 .reopen-icon {
-  margin: 24px auto 0;
+  align-self: center;
+  margin: 24px 0 0;
 
   &[hidden] {
     display: none;

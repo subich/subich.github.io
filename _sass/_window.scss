@@ -5,18 +5,36 @@
 
 .window {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  // A fixed size that follows the browser window: it fills the space under
+  // the menu bar, and its content scrolls inside it
+  height: 100%;
+  max-height: 880px;
+  min-height: 0;
   background: var(--paper);
   border: 1px solid var(--ink);
   box-shadow: 2px 2px 0 var(--shadow);
   transform-origin: 50% 0;
+  transition: height var(--t-slow) var(--ease-in-out);
+
+  @media (max-height: 460px) {
+    height: calc(100vh - #{$menubar-height} - 22px);
+  }
 
   &.is-closed {
     display: none;
+  }
+
+  // Rolled up, only the title bar is left
+  &.is-shaded {
+    height: 28px;
   }
 }
 
 .window-titlebar {
   position: relative;
+  flex: none;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -133,6 +151,8 @@
 
 // Collapsing ("window shade"): the body rolls up into the title bar
 .window-body {
+  flex: 1 1 auto;
+  min-height: 0;
   display: grid;
   grid-template-rows: 1fr;
   transition: grid-template-rows var(--t-slow) var(--ease-in-out), visibility 0s linear 0s;
@@ -150,11 +170,43 @@
 
 .window-content {
   min-height: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 28px 40px 44px;
 
+  // The skip link lands here, so arrow keys and Page Down scroll the window
+  &:focus {
+    outline: none;
+  }
+
   @media (max-width: $bp-small) {
-    padding: 20px 18px 32px;
+    padding: 18px 16px 28px;
+  }
+
+  // A 1-bit scroll bar: dotted track, paper thumb with an ink frame.
+  // The bottom stops short of the grow box in the corner.
+  &::-webkit-scrollbar {
+    width: 15px;
+  }
+
+  &::-webkit-scrollbar-track {
+    margin-bottom: 14px;
+    border-left: 1px solid var(--ink);
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--muted) 0.6px, transparent 0.8px);
+    background-size: 3px 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border: 1px solid var(--ink);
+    border-right: 0;
+    background: var(--paper);
+  }
+
+  &::-webkit-scrollbar-thumb:active {
+    background: var(--ink);
   }
 
   > :first-child,

@@ -140,6 +140,7 @@ pinstriped windows, a menu bar, and pixel icons.
 Colors and motion timings are CSS custom properties in `_variables.scss`; the dark theme swaps them under `[data-theme="dark"]`.
 Animations follow the 12 principles of animation and must stay off under `prefers-reduced-motion` (see `_motion.scss`).
 Each link or label appears once: the menu bar is the only navigation, the window title names the page, and social links live only as desktop icons.
+The desktop is one screen tall: the window fills the space under the menu bar and its content scrolls inside it. Below 560px the layout stacks, and on screens under 460px tall the desktop scrolls instead.
 Pixel icons in `_includes/icons.svg` use `currentColor` for ink and `--icon-paper` for fill.
 
 ## CI/CD

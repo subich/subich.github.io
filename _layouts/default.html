@@ -7,7 +7,7 @@
 <body class="desktop">
   {% include icons.svg %}
 
-  <a class="skip-link" href="#window-body">Skip to content</a>
+  <a class="skip-link" href="#window-content">Skip to content</a>
 
   {% include menubar.html %}
 
@@ -34,8 +34,8 @@
         <{{ title_tag }} class="window-title" id="window-title">{{ window_title }}</{{ title_tag }}>
         <button class="window-box window-shade" type="button" data-shade aria-expanded="true" aria-controls="window-body" aria-label="Collapse window"></button>
       </div>
-      <div class="window-body" id="window-body" tabindex="-1">
-        <div class="window-content">
+      <div class="window-body" id="window-body">
+        <div class="window-content" id="window-content" tabindex="-1">
           {{ content }}
         </div>
       </div>

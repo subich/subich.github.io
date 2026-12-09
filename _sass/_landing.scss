@@ -7,6 +7,9 @@
   grid-template-columns: 168px 1fr;
   gap: 36px;
   align-items: center;
+  // Sits in the middle of the window however tall the browser is
+  align-content: center;
+  min-height: 100%;
   padding: 8px 0;
 
   @media (max-width: $bp-small) {
