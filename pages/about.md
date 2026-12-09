@@ -5,8 +5,6 @@ permalink: /about/
 weight: 3
 ---
 
-# **About Me**
-
 Hi I am **{{ site.author.name }}** :wave:,<br>
 
 I am a self-taught software engineer who thrives in an

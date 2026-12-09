@@ -12,17 +12,26 @@
   {% include menubar.html %}
 
   <main class="desktop-main">
-    {%- assign window_title = page.window_title | default: page.title | default: site.title -%}
+    {%- comment -%}
+      The window title names the place (Home, Blog, About), like a folder.
+      Headings inside the window carry the rest, so nothing shows twice.
+      Pages without their own h1 use the window title as the page heading.
+    {%- endcomment -%}
     {%- assign is_home = false -%}
-    {%- if page.url == '/' -%}{%- assign is_home = true -%}{%- endif %}
+    {%- if page.url == '/' -%}{%- assign is_home = true -%}{%- endif -%}
+    {%- if is_home -%}
+      {%- assign window_title = "Home" -%}
+    {%- elsif page.collection == "posts" -%}
+      {%- assign window_title = "Blog" -%}
+    {%- else -%}
+      {%- assign window_title = page.window_title | default: page.title | default: site.title -%}
+    {%- endif -%}
+    {%- assign title_tag = "h1" -%}
+    {%- if is_home or page.collection == "posts" -%}{%- assign title_tag = "div" -%}{%- endif %}
     <article class="window" id="main-window" data-window aria-labelledby="window-title">
       <div class="window-titlebar" data-titlebar>
-        {%- if is_home %}
         <button class="window-box window-close" type="button" data-close-window aria-label="Close window"></button>
-        {%- else %}
-        <a class="window-box window-close" href="{{ '/' | relative_url }}" data-close-window aria-label="Close window and go home"></a>
-        {%- endif %}
-        <div class="window-title" id="window-title">{{ window_title }}</div>
+        <{{ title_tag }} class="window-title" id="window-title">{{ window_title }}</{{ title_tag }}>
         <button class="window-box window-shade" type="button" data-shade aria-expanded="true" aria-controls="window-body" aria-label="Collapse window"></button>
       </div>
       <div class="window-body" id="window-body" tabindex="-1">
@@ -33,12 +42,11 @@
       <span class="window-grip" aria-hidden="true"></span>
     </article>
 
-    {%- if is_home %}
+    {%- comment -%} A closed window leaves this icon behind; clicking it reopens the window {%- endcomment %}
     <button class="desktop-icon reopen-icon" type="button" data-reopen hidden>
       <svg class="pixel-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-terminal"></use></svg>
-      <span class="desktop-icon-label">{{ site.title }}</span>
+      <span class="desktop-icon-label">{{ window_title }}</span>
     </button>
-    {%- endif %}
   </main>
 
   {% include footer.html %}

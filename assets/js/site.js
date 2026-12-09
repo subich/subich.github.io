@@ -127,91 +127,34 @@
       });
     }
 
-    // Close box
+    // Close box: the window swells a touch (anticipation), then zooms down
+    // into a desktop icon. Clicking the icon zooms it back open.
     const close = win.querySelector("[data-close-window]");
     const reopen = document.querySelector("[data-reopen]");
-    const menuHome = document.querySelector(".menu-home") || document.querySelector(".menu-logo");
-
-    if (close && close.tagName === "BUTTON" && reopen) {
-      // Home: the window closes into a desktop icon, which reopens it
+    if (close && reopen) {
       close.addEventListener("click", () => {
         const from = rectOf(win);
-        win.classList.add("is-closed");
-        reopen.hidden = false;
-        zoomRects(from, rectOf(reopen));
-        reopen.focus();
+        const finish = () => {
+          win.classList.add("is-closed");
+          reopen.hidden = false;
+          reopen.focus();
+          return zoomRects(from, rectOf(reopen), { duration: 260, stagger: 26 });
+        };
+        if (reduceMotion() || !win.animate) {
+          finish();
+          return;
+        }
+        win.animate(
+          [{ transform: "none" }, { transform: "scale(1.012)", offset: 0.4 }, { transform: "scale(.97)", opacity: 0 }],
+          { duration: 220, easing: "cubic-bezier(.55, 0, .85, .35)" }
+        ).finished.then(finish, finish);
       });
       reopen.addEventListener("click", () => {
         const from = rectOf(reopen);
         reopen.hidden = true;
-        openWindow(win, from).then(() => win.querySelector("[data-close-window]").focus());
-      });
-    } else if (close && close.tagName === "A") {
-      // Other pages: anticipation (a small swell) then zoom back to Home
-      close.addEventListener("click", (event) => {
-        if (reduceMotion() || event.metaKey || event.ctrlKey || event.shiftKey) return;
-        event.preventDefault();
-        const href = close.href;
-        const swell = win.animate(
-          [{ transform: "none" }, { transform: "scale(1.012)" }, { transform: "scale(.97)", opacity: 0 }],
-          { duration: 220, easing: "cubic-bezier(.55, 0, .85, .35)", fill: "forwards" }
-        );
-        swell.finished.then(() => {
-          const target = menuHome ? rectOf(menuHome) : { left: 20, top: 4, width: 40, height: 20 };
-          return zoomRects(rectOf(win), target, { duration: 240, stagger: 24 });
-        }).then(() => { location.href = href; });
+        openWindow(win, from).then(() => close.focus());
       });
     }
-  }
-
-  // -------------------------------------------------------------------------
-  // Pull-down menu
-  // -------------------------------------------------------------------------
-  function initMenus() {
-    document.querySelectorAll("[data-menu]").forEach((menu) => {
-      const button = menu.querySelector("[data-menu-button]");
-      const list = menu.querySelector("[data-menu-list]");
-      if (!button || !list) return;
-      const items = () => Array.from(list.querySelectorAll("a"));
-
-      const open = () => {
-        list.hidden = false;
-        list.classList.remove("is-open");
-        void list.offsetWidth; // restart the drop animation
-        list.classList.add("is-open");
-        button.setAttribute("aria-expanded", "true");
-      };
-      const close = (focusButton) => {
-        list.hidden = true;
-        list.classList.remove("is-open");
-        button.setAttribute("aria-expanded", "false");
-        if (focusButton) button.focus();
-      };
-
-      button.addEventListener("click", () => {
-        if (list.hidden) open(); else close(false);
-      });
-      button.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          open();
-          items()[0].focus();
-        }
-      });
-      list.addEventListener("keydown", (e) => {
-        const all = items();
-        const i = all.indexOf(document.activeElement);
-        if (e.key === "ArrowDown") { e.preventDefault(); all[(i + 1) % all.length].focus(); }
-        if (e.key === "ArrowUp") { e.preventDefault(); all[(i - 1 + all.length) % all.length].focus(); }
-        if (e.key === "Escape") { e.preventDefault(); close(true); }
-      });
-      document.addEventListener("click", (e) => {
-        if (!menu.contains(e.target) && !list.hidden) close(false);
-      });
-      menu.addEventListener("focusout", (e) => {
-        if (!menu.contains(e.relatedTarget) && !list.hidden) close(false);
-      });
-    });
   }
 
   // -------------------------------------------------------------------------
@@ -331,7 +274,6 @@
 
   function init() {
     initWindow();
-    initMenus();
     initClock();
     initPortrait();
     initNote();

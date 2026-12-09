@@ -23,25 +23,12 @@
 <header class="menubar">
   <nav class="menubar-inner" aria-label="Main">
 
-    <div class="menu" data-menu>
-      <button class="menu-title menu-logo" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="logo-menu" data-menu-button>
-        <svg class="pixel-icon sparkle" viewBox="0 0 15 15" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
-        <span class="visually-hidden">{{ site.title }} menu</span>
-      </button>
-      <ul class="menu-list" id="logo-menu" data-menu-list hidden>
-        <li><a href="{{ '/' | relative_url }}">Home</a></li>
-        {%- for html_page in filtered_pages %}
-        <li><a href="{{ html_page.external_url | default: html_page.url | relative_url }}">{{ html_page.title }}</a></li>
-        {%- endfor %}
-        <li class="menu-separator" aria-hidden="true"></li>
-        {%- if site.author.email %}
-        <li><a href="mailto:{{ site.author.email }}">Email Stefan…</a></li>
-        {%- endif %}
-        <li><a href="https://github.com/{{ site.repository }}">View Source…</a></li>
-      </ul>
-    </div>
-
-    <a class="menu-title menu-home{% if page.url == '/' %} is-current{% endif %}" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title }}</a>
+    {%- assign home_current = false -%}
+    {%- if page.url == '/' -%}{%- assign home_current = true -%}{%- endif %}
+    <a class="menu-title menu-logo{% if home_current %} is-current{% endif %}" href="{{ '/' | relative_url }}"{% if home_current %} aria-current="page"{% endif %}>
+      <svg class="pixel-icon sparkle" viewBox="0 0 15 15" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+      <span class="visually-hidden">Home</span>
+    </a>
 
     {%- for html_page in filtered_pages -%}
       {%- if html_page.external_url -%}

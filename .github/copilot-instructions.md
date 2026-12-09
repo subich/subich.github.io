@@ -69,7 +69,7 @@ install `faraday-retry` gem" is expected and harmless.
 │   ├── blog/            # Blog components (index.html, post-card.html, search.html, tags.html)
 │   ├── head.html        # <head>: theme script, Pixelify Sans font, stylesheet, site.js
 │   ├── icons.svg        # Pixel-art icon sprite (<symbol id="icon-…">)
-│   ├── menubar.html     # Menu bar: logo menu, page links, theme toggle, clock
+│   ├── menubar.html     # Menu bar: home icon, page links, theme toggle, clock
 │   ├── footer.html      # Desktop icons for social links (social.html)
 │   ├── landing.html     # Homepage content
 │   └── 404.html         # Alert-box 404 page
@@ -86,7 +86,7 @@ install `faraday-retry` gem" is expected and harmless.
 │   ├── css/style.scss   # Entry point (imports _sass/main.scss)
 │   └── js/
 │       ├── theme.js     # Dark/light theme (runs in <head>)
-│       └── site.js      # Window zoom/collapse, menus, clock, dithered portrait
+│       └── site.js      # Window zoom/collapse, clock, dithered portrait
 ├── pages/               # Site pages
 │   ├── index.html       # Homepage (permalink: /)
 │   ├── about.md         # About page (permalink: /about/)
@@ -139,6 +139,7 @@ The design is a modern take on classic Mac System 6/7: a 1-bit palette (ink on p
 pinstriped windows, a menu bar, and pixel icons.
 Colors and motion timings are CSS custom properties in `_variables.scss`; the dark theme swaps them under `[data-theme="dark"]`.
 Animations follow the 12 principles of animation and must stay off under `prefers-reduced-motion` (see `_motion.scss`).
+Each link or label appears once: the menu bar is the only navigation, the window title names the page, and social links live only as desktop icons.
 Pixel icons in `_includes/icons.svg` use `currentColor` for ink and `--icon-paper` for fill.
 
 ## CI/CD
