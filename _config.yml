@@ -13,7 +13,8 @@ plugins:
 nav_exclude: # The following paths are excluded from navbar
   - pages/tags.html
   - pages/404.html
-  - pages/index.md
+  - pages/index.html
+  - pages/search.json
 
 author:
   name: Stefan Subich

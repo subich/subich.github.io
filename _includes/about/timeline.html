@@ -1,13 +1,9 @@
-<div class="col mt-4">
-  <div class="timeline-body bg-themed">
-    {% for item in site.data.timeline %}
-      <div class="timeline-item">
-        <div class="content">
-          <h4>{{ item.title }}</h4>
-          <h6 class="date">{{ item.from }} — {{ item.to }}</h6>
-          <p>{{ item.description }}</p>
-        </div>
-      </div>
-    {% endfor %}
-  </div>
-</div>
+<ol class="timeline">
+  {%- for item in site.data.timeline %}
+  <li class="timeline-item">
+    <h3 class="timeline-title">{{ item.title }}</h3>
+    <p class="timeline-date">{{ item.from }} – {{ item.to }}</p>
+    <p class="timeline-description">{{ item.description }}</p>
+  </li>
+  {%- endfor %}
+</ol>

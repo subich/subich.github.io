@@ -1,17 +1,47 @@
 <!DOCTYPE html>
 
-<html lang="en" class="h-100">
+<html lang="en">
 
 {% include head.html %}
 
-<body class="h-100 d-flex flex-column">
-  {% include navbar.html %}
-  <main class="flex-shrink-0 container mt-5">
-    {{ content }}
-  </main>
-  {% include footer.html %}
+<body class="desktop">
+  {% include icons.svg %}
 
-  {% include scripts.html %}
+  <a class="skip-link" href="#window-body">Skip to content</a>
+
+  {% include menubar.html %}
+
+  <main class="desktop-main">
+    {%- assign window_title = page.window_title | default: page.title | default: site.title -%}
+    {%- assign is_home = false -%}
+    {%- if page.url == '/' -%}{%- assign is_home = true -%}{%- endif %}
+    <article class="window" id="main-window" data-window aria-labelledby="window-title">
+      <div class="window-titlebar" data-titlebar>
+        {%- if is_home %}
+        <button class="window-box window-close" type="button" data-close-window aria-label="Close window"></button>
+        {%- else %}
+        <a class="window-box window-close" href="{{ '/' | relative_url }}" data-close-window aria-label="Close window and go home"></a>
+        {%- endif %}
+        <div class="window-title" id="window-title">{{ window_title }}</div>
+        <button class="window-box window-shade" type="button" data-shade aria-expanded="true" aria-controls="window-body" aria-label="Collapse window"></button>
+      </div>
+      <div class="window-body" id="window-body" tabindex="-1">
+        <div class="window-content">
+          {{ content }}
+        </div>
+      </div>
+      <span class="window-grip" aria-hidden="true"></span>
+    </article>
+
+    {%- if is_home %}
+    <button class="desktop-icon reopen-icon" type="button" data-reopen hidden>
+      <svg class="pixel-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-terminal"></use></svg>
+      <span class="desktop-icon-label">{{ site.title }}</span>
+    </button>
+    {%- endif %}
+  </main>
+
+  {% include footer.html %}
 
 </body>
 

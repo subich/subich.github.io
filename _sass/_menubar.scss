@@ -1,0 +1,221 @@
+.menubar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: $menubar-height;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  font-family: $font-chrome;
+  font-size: 15px;
+
+  // Rounded screen corners, drawn just under the menu bar
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    width: $radius-screen;
+    height: $radius-screen;
+    pointer-events: none;
+  }
+
+  &::before {
+    left: 0;
+    background: radial-gradient(circle at 100% 100%, transparent ($radius-screen - 0.5px), #000 $radius-screen);
+  }
+
+  &::after {
+    right: 0;
+    background: radial-gradient(circle at 0 100%, transparent ($radius-screen - 0.5px), #000 $radius-screen);
+  }
+}
+
+.menubar-inner {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  padding: 0 8px;
+}
+
+.menubar-spacer {
+  flex: 1;
+}
+
+.menu-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--t-fast) linear, color var(--t-fast) linear;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    background: var(--ink);
+    color: var(--paper);
+    --icon-paper: var(--ink);
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+
+  // Current page: a pixel underline that draws in from the left
+  &.is-current {
+    font-weight: 700;
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-repeat: no-repeat;
+    background-size: calc(100% - 20px) 2px;
+    background-position: 10px calc(100% - 6px);
+
+    &:hover {
+      background-image: none;
+    }
+  }
+}
+
+.menu-home {
+  font-weight: 700;
+
+  @media (max-width: $bp-small) {
+    display: none;
+  }
+}
+
+.menu-logo .pixel-icon {
+  width: 17px;
+  height: 17px;
+}
+
+// Secondary action: the sparkle twinkles now and then
+.sparkle {
+  animation: twinkle 9s var(--ease-in-out) 2s infinite;
+}
+
+// ---------------------------------------------------------------------------
+// Pull-down menu
+// ---------------------------------------------------------------------------
+.menu {
+  position: relative;
+  display: flex;
+}
+
+.menu-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 190px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+  transform-origin: 0 0;
+
+  &[hidden] {
+    display: none;
+  }
+
+  // Pose to pose: the menu drops in, then each item follows a beat behind
+  // (overlapping action)
+  &.is-open {
+    animation: menu-drop var(--t-med) var(--ease-out) both;
+
+    li {
+      animation: menu-item-in var(--t-med) var(--ease-out) both;
+    }
+
+    li:nth-child(2) { animation-delay: 20ms; }
+    li:nth-child(3) { animation-delay: 40ms; }
+    li:nth-child(4) { animation-delay: 60ms; }
+    li:nth-child(5) { animation-delay: 80ms; }
+    li:nth-child(6) { animation-delay: 100ms; }
+    li:nth-child(7) { animation-delay: 120ms; }
+  }
+
+  a {
+    display: block;
+    padding: 2px 18px;
+    color: var(--ink);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      outline: none;
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+}
+
+.menu-separator {
+  height: 0;
+  margin: 4px 0;
+  border-top: 1px dotted var(--muted);
+}
+
+// ---------------------------------------------------------------------------
+// Theme toggle: the sun and moon swing past each other on an arc (principle 7)
+// ---------------------------------------------------------------------------
+.theme-toggle {
+  overflow: hidden;
+  padding: 0 8px;
+}
+
+.theme-icons {
+  position: relative;
+  display: block;
+  width: 17px;
+  height: 17px;
+
+  .pixel-icon {
+    position: absolute;
+    inset: 0;
+    width: 17px;
+    height: 17px;
+    transform-origin: 50% 190%;
+    transition: transform var(--t-slow) var(--ease-spring), opacity var(--t-med) linear;
+  }
+}
+
+.theme-moon {
+  transform: rotate(80deg);
+  opacity: 0;
+}
+
+[data-theme="dark"] {
+  .theme-sun {
+    transform: rotate(-80deg);
+    opacity: 0;
+  }
+
+  .theme-moon {
+    transform: rotate(0);
+    opacity: 1;
+  }
+}
+
+.menu-clock {
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 6px;
+  font-variant-numeric: tabular-nums;
+  min-width: 70px;
+
+  @media (max-width: $bp-small) {
+    display: none;
+  }
+
+  .colon {
+    animation: blink 1s steps(1) infinite;
+  }
+}

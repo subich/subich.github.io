@@ -1,28 +1,117 @@
-// Fine Circle Responsive Image
-// Inspired by https://stackoverflow.com/a/6615994/10194811
+// ---------------------------------------------------------------------------
+// Home window
+// ---------------------------------------------------------------------------
 
-#container {
-  display: inline-block;
+.hello {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 36px;
+  align-items: center;
+  padding: 8px 0;
+
+  @media (max-width: $bp-small) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    justify-items: center;
+    text-align: center;
+
+    .button-row {
+      justify-content: center;
+    }
+  }
+}
+
+// Portrait: drawn as a 1-bit dithered bitmap that scans in line by line.
+// Hovering develops the color photo underneath.
+.portrait {
   position: relative;
-  width: 100%;
+  width: 168px;
+  height: 168px;
+  margin: 0;
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+  background: var(--paper);
+  overflow: hidden;
+
+  img,
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  img {
+    filter: grayscale(1) contrast(1.1);
+    transition: filter var(--t-slow) var(--ease-out);
+  }
+
+  canvas {
+    image-rendering: pixelated;
+    transition: opacity var(--t-slow) var(--ease-in-out);
+  }
+
+  &.is-dithered img {
+    filter: none;
+  }
+
+  &.is-scanning canvas {
+    animation: scan-in 900ms steps(28) both;
+  }
+
+  &:hover canvas {
+    opacity: 0;
+  }
 }
 
-#dummy {
-  padding-top: 100%; /* 1:1 aspect ratio */
+.hello-name {
+  margin: 0 0 6px;
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+
+  @media (max-width: $bp-small) {
+    font-size: 2rem;
+  }
 }
 
-#element {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
+.hello-description {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 1.05rem;
 }
 
-.circle-image {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
+// A sticky note for the tagline. It hangs at a tilt and swings on hover,
+// pivoting from its pinned top edge (arcs, principle 7).
+.note {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 12px 18px 14px;
+  background: var(--note);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+  font-family: $font-chrome;
+  font-size: 1.25rem;
+  font-weight: 500;
+  transform: rotate(-2deg);
+  transform-origin: 50% 0;
+  transition: transform var(--t-slow) var(--ease-spring), box-shadow var(--t-med) var(--ease-out);
+
+  &::before {
+    content: "\201C";
+  }
+
+  &::after {
+    content: "\201D";
+  }
+
+  &:hover {
+    transform: rotate(1.5deg) translateY(-2px);
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+
+  &.is-swinging {
+    animation: note-swing 1.1s var(--ease-out);
+  }
 }

@@ -1,0 +1,113 @@
+// ---------------------------------------------------------------------------
+// Keyframes. Each one notes the principle of animation it leans on.
+// ---------------------------------------------------------------------------
+
+// Straight ahead: the window drops into place with a small overshoot
+@keyframes window-land {
+  0%   { transform: translateY(6px) scale(.985); opacity: 0; }
+  60%  { transform: translateY(-2px) scale(1.004); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+
+// Secondary action: title bar stripes draw outward from the middle
+@keyframes stripes-draw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+// Overlapping action: content rises in, one piece after another
+@keyframes rise-in {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+// Follow-through: a collapsed or reopened window settles with a bounce
+@keyframes settle {
+  0%   { transform: scaleY(1); }
+  35%  { transform: scaleY(.97) translateY(2px); }
+  70%  { transform: scaleY(1.01); }
+  100% { transform: none; }
+}
+
+@keyframes menu-drop {
+  from { transform: scaleY(.6); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+@keyframes menu-item-in {
+  from { transform: translateY(-4px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+@keyframes reveal-fallback {
+  to { visibility: visible; }
+}
+
+// Straight ahead: the bitmap reveals row by row, like a slow 1989 modem
+@keyframes scan-in {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+// Arcs: the note swings from its pin and comes to rest
+@keyframes note-swing {
+  0%   { transform: rotate(-2deg); }
+  20%  { transform: rotate(7deg); }
+  45%  { transform: rotate(-5deg); }
+  70%  { transform: rotate(2.5deg); }
+  100% { transform: rotate(-2deg); }
+}
+
+@keyframes twinkle {
+  0%, 88%, 100% { transform: none; }
+  92% { transform: scale(1.35) rotate(45deg); }
+  96% { transform: scale(.9) rotate(90deg); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+// Anticipation: the alert dips before it pops to full size
+@keyframes alert-pop {
+  0%   { transform: scale(.9); opacity: 0; }
+  30%  { transform: scale(.86); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+
+// Exaggeration: a firm "no" shake
+@keyframes alert-shake {
+  0%, 100% { transform: none; }
+  15% { transform: translateX(-9px) rotate(-1deg); }
+  35% { transform: translateX(8px) rotate(1deg); }
+  55% { transform: translateX(-5px); }
+  75% { transform: translateX(3px); }
+}
+
+@keyframes spark {
+  0%   { transform: scale(.6) rotate(0); opacity: 1; }
+  50%  { transform: scale(1.1) rotate(45deg); opacity: .8; }
+  100% { transform: scale(.7) rotate(90deg); opacity: 1; }
+}
+
+// ---------------------------------------------------------------------------
+// Respect reduced motion: keep every state change, drop the movement
+// ---------------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sparkle,
+  .bomb-spark,
+  .menu-clock .colon {
+    animation: none !important;
+  }
+}

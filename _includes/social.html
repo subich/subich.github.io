@@ -1,20 +1,18 @@
-<div class="container-fluid justify-content-center">
-
-  {%- assign unfocused_color = "6c757d" -%}
-
-  {% for account in site.author %}
-
+{%- comment -%}
+  Social links drawn as desktop icons. Each account in `site.author`
+  that has an entry in `_data/social-media.yml` gets an icon.
+{%- endcomment -%}
+<ul class="desktop-icons" aria-label="Elsewhere">
+  {%- for account in site.author -%}
     {%- assign service_name = account[0] -%}
     {%- assign service_data = site.data.social-media[service_name] -%}
-    {%- if service_data -%}
-    <a class="social mx-1"  href="{{ service_data.url }}{{ account[1] }}"
-       style="color: #{{ unfocused_color }}"
-       onMouseOver="this.style.color='#{{ service_data.color }}'"
-       onMouseOut="this.style.color='#{{ unfocused_color }}'">
-      <i class="{{ service_data.icon }} fa-1x"></i>
+    {%- if service_data %}
+  <li>
+    <a class="desktop-icon" href="{{ service_data.url }}{{ account[1] }}"{% if service_name != 'email' %} rel="me noopener"{% endif %}>
+      <svg class="pixel-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-{{ service_data.glyph }}"></use></svg>
+      <span class="desktop-icon-label">{{ service_data.label }}</span>
     </a>
+  </li>
     {%- endif -%}
-
-  {% endfor %}
-
-</div>
+  {%- endfor %}
+</ul>

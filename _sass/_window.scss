@@ -1,0 +1,230 @@
+// ---------------------------------------------------------------------------
+// Windows: 1px ink frame, hard drop shadow (solid drawing, principle 11),
+// pinstriped title bar with a close box and a collapse box.
+// ---------------------------------------------------------------------------
+
+.window {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+  transform-origin: 50% 0;
+
+  &.is-closed {
+    display: none;
+  }
+}
+
+.window-titlebar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+
+  // Pinstripes. They draw outward from the title when a window opens.
+  &::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 6px;
+    bottom: 6px;
+    background: repeating-linear-gradient(to bottom, var(--ink) 0, var(--ink) 1px, transparent 1px, transparent 2px);
+    transform-origin: 50% 50%;
+    pointer-events: none;
+  }
+
+  .is-shaded & {
+    border-bottom-color: transparent;
+  }
+}
+
+.window-title {
+  position: relative;
+  margin: 0 auto;
+  padding: 0 10px;
+  background: var(--paper);
+  font-family: $font-chrome;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 64px);
+}
+
+.window-box {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: block;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  // A ring of paper so the box sits cleanly on the stripes
+  box-shadow: 0 0 0 2px var(--paper);
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-out);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    opacity: 0;
+    transition: opacity var(--t-fast) linear;
+  }
+
+  &:focus-visible {
+    outline-offset: 3px;
+  }
+
+  // Exaggeration: pressing a box bursts it outward a little
+  &:active {
+    transform: scale(.82);
+  }
+}
+
+// Close box: shows a pixel burst while pressed
+.window-close {
+  &::before {
+    inset: 1px;
+    background:
+      linear-gradient(var(--ink), var(--ink)) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 1px no-repeat,
+      linear-gradient(45deg, transparent 45%, var(--ink) 45%, var(--ink) 55%, transparent 55%),
+      linear-gradient(-45deg, transparent 45%, var(--ink) 45%, var(--ink) 55%, transparent 55%);
+  }
+
+  &:hover::before,
+  &:active::before {
+    opacity: 1;
+  }
+}
+
+// Collapse box: a box within a box
+.window-shade {
+  &::after {
+    opacity: 1;
+    left: 1px;
+    top: 1px;
+    width: 6px;
+    height: 6px;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  &::before {
+    inset: 1px;
+    background: var(--ink);
+  }
+
+  &:active::before {
+    opacity: 1;
+  }
+}
+
+// Collapsing ("window shade"): the body rolls up into the title bar
+.window-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--t-slow) var(--ease-in-out), visibility 0s linear 0s;
+
+  &:focus {
+    outline: none;
+  }
+
+  .is-shaded & {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows var(--t-slow) var(--ease-in-out), visibility 0s linear var(--t-slow);
+  }
+}
+
+.window-content {
+  min-height: 0;
+  overflow: hidden;
+  padding: 28px 40px 44px;
+
+  @media (max-width: $bp-small) {
+    padding: 20px 18px 32px;
+  }
+
+  > :first-child,
+  > .markdown-body > :first-child {
+    margin-top: 0;
+  }
+}
+
+// Follow-through: after collapsing, the title bar settles with a small bounce
+.window.is-settling {
+  animation: settle var(--t-slow) var(--ease-out);
+}
+
+// Decorative grow box in the corner
+.window-grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 15px;
+  height: 15px;
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+  background:
+    linear-gradient(var(--ink), var(--ink)) 3px 3px / 7px 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 3px 3px / 1px 7px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 5px 9px / 7px 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 11px 5px / 1px 5px no-repeat;
+
+  .is-shaded & {
+    display: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Opening a window
+// ---------------------------------------------------------------------------
+
+// Hidden until the zoom rectangles finish. The fallback animation reveals the
+// window anyway if the script never runs.
+.motion-ok .window[data-window]:not(.is-shown) {
+  visibility: hidden;
+  animation: reveal-fallback 0s linear 1.5s forwards;
+}
+
+.window.is-opening {
+  animation: window-land var(--t-slow) var(--ease-spring) both;
+
+  .window-titlebar::before {
+    animation: stripes-draw var(--t-slow) var(--ease-out) 80ms both;
+  }
+
+  // Overlapping action: content arrives in a staggered cascade
+  .window-content > *,
+  .window-content > .markdown-body > * {
+    animation: rise-in var(--t-slow) var(--ease-out) both;
+  }
+
+  @for $i from 1 through 8 {
+    .window-content > :nth-child(#{$i}),
+    .window-content > .markdown-body > :nth-child(#{$i}) {
+      animation-delay: 120ms + $i * 45ms;
+    }
+  }
+}
+
+// The outline rectangles that zoom between a link and its window
+.zoom-rect {
+  position: fixed;
+  z-index: 60;
+  border: 1px solid var(--ink);
+  pointer-events: none;
+  will-change: left, top, width, height, opacity;
+}

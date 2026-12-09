@@ -2,30 +2,25 @@
 layout: page
 ---
 
-<h1><b>{{ page.title }}</b></h1>
+<h1 class="post-title">{{ page.title }}</h1>
 
-<p class="post-metadata text-body-secondary">
-  {{ page.date | date_to_long_string }} -
-  <b>
+<p class="post-metadata">
+  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_long_string }}</time>
+  <span aria-hidden="true">·</span>
   {%- assign words = content | number_of_words -%}
-  {%- if words < 360 -%}
-    less than 1 min read time
-  {%- else -%}
-    {{ words | divided_by: 180 }} mins read time
-  {%- endif -%}
-  </b>
-
-  <br>
-
-  {%- if page.tags != empty -%}
-    Tags:
-    {% for tag in page.tags %}
-    <a class="text-decoration-none no-underline" href="{{ tag | slugify | prepend:'/blog/tags#' | relative_url }}">
-      <span class="tag badge rounded-pill text-primary border border-primary">{{ tag }}</span>
-    </a>
-    {% endfor %}
-  {%- endif -%}
-
+  {%- if words < 360 %}
+  less than 1 min read
+  {%- else %}
+  {{ words | divided_by: 180 }} min read
+  {%- endif %}
 </p>
+
+{%- if page.tags != empty %}
+<p class="tag-list">
+  {%- for tag in page.tags %}
+  <a class="tag no-underline" href="{{ tag | slugify | prepend: '/blog/tags#' | relative_url }}">{{ tag }}</a>
+  {%- endfor %}
+</p>
+{%- endif %}
 
 {{ content }}

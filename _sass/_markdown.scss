@@ -1,11 +1,13 @@
 .markdown-body {
-  h1,
-  h2 {
-    margin-top: 32px;
+  h1 {
+    font-size: 2rem;
   }
 
   hr {
-    background: $secondary;
+    height: 0;
+    margin: 2em 0;
+    border: 0;
+    border-top: 1px dotted var(--ink);
   }
 
   img:not(.emoji) {
@@ -13,6 +15,13 @@
     max-width: 100%;
     height: auto;
     margin: 1rem auto;
+    border: 1px solid var(--ink);
+  }
+
+  .emoji {
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: -.15em;
   }
 
   .video {
@@ -20,64 +29,65 @@
     padding-bottom: 56.25%;
     margin-bottom: 1rem;
     width: 100%;
+
     iframe {
       position: absolute;
       height: 100%;
       width: 100%;
+      border: 1px solid var(--ink);
     }
   }
 
-  a:not(.btn):not([class^="carousel-"]):not([class^="list-"]):not(.no-underline) {
-    display: inline-block;
+  // Links: an accent underline that grows on hover (ease out)
+  a:not(.btn):not(.tag):not(.list-row):not(.no-underline) {
+    color: var(--accent);
     text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    transition: background-size var(--t-med) var(--ease-out);
 
     &:hover {
-      color: $primary;
+      background-size: 100% 2px;
     }
+  }
 
-    &::after {
-      content: "";
-      display: block;
-      height: 0.15em;
-      margin-top: -0.15em;
-      width: 0;
-      background: $primary;
-      transition: width 0.35s;
-    }
-
-    &:hover::after {
-      width: 100%;
-    }
+  pre,
+  code {
+    font-family: $font-mono;
+    font-size: .88em;
   }
 
   pre {
-    background: $light;
-    border: 1px solid #ddd;
-    color: $dark;
-    font-family: monospace;
-    font-size: 14px;
-    line-height: 20px;
-    margin-bottom: 1.6em;
+    margin: 0 0 1.6em;
+    padding: 1em 1.25em;
     max-width: 100%;
-    padding: 1em 1.5em;
-    display: block;
-    page-break-inside: avoid;
     overflow: auto;
-    word-wrap: break-word;
+    line-height: 1.5;
+    background: var(--code-bg);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--shadow);
   }
 
   code.highlighter-rouge {
-    background-color: $light;
-    color: $dark;
-    border-radius: 3px;
+    padding: .1em .4em;
+    background: var(--code-bg);
+    border: 1px solid var(--muted);
+  }
+
+  div.highlighter-rouge .highlight,
+  figure.highlight {
     margin: 0;
-    padding: 0.2em 0.65em;
+    background: transparent;
   }
 
   blockquote {
-    border-left: 0.25em solid $primary;
-    color: $secondary;
-    padding: 0 1em;
+    margin: 0 0 1.2em;
+    padding: .2em 1em;
+    border-left: 3px solid var(--ink);
+    color: var(--muted);
   }
 
   ul.task-list {
@@ -88,30 +98,27 @@
   input.task-list-item-checkbox {
     margin-right: 10px;
     vertical-align: middle;
+    accent-color: var(--ink);
   }
 
   table:not(.highlight) {
     display: block;
     overflow-x: auto;
     margin: 1rem 0;
+    border-collapse: collapse;
 
-    td {
-      border: 1px solid #ddd;
-      padding: 8px 16px;
+    td,
+    th {
+      border: 1px solid var(--ink);
+      padding: 6px 14px;
     }
 
     th {
-      @extend td;
-      padding-top: 12px;
-      padding-bottom: 12px;
-      font-weight: 500;
+      font-family: $font-chrome;
+      font-weight: 600;
       text-align: left;
-      background-color: $primary;
-      color: white;
-    }
-
-    tr:nth-child(even) {
-      background-color: rgba(0, 0, 0, 0.05);
+      background: var(--ink);
+      color: var(--paper);
     }
   }
 }

@@ -1,0 +1,6 @@
+// Code highlighting: Autumn in the light theme, Native in the dark theme
+@import "autumn";
+
+[data-theme="dark"] {
+  @import "native";
+}

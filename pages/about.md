@@ -25,10 +25,12 @@ This knowledge has enabled me to build a strong foundation of
 trust with my leaders, creating a path to architect solutions that
 increase efficiency and explore new opportunities.
 
-<div class="row">
+<div class="panels">
 {% include about/skills.html source=site.data.skills %}
 </div>
 
-<div class="row">
+## Experience
+
+<div class="timeline-wrap">
 {% include about/timeline.html %}
 </div>

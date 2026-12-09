@@ -66,21 +66,27 @@ install `faraday-retry` gem" is expected and harmless.
 │   └── social-media.yml # Social links config
 ├── _includes/           # Reusable HTML partials
 │   ├── about/           # About page components (skills.html, timeline.html)
-│   ├── blog/            # Blog components (index.html, search.html, tags.html)
-│   ├── head.html        # <head> with CDN links (Bootstrap, Font Awesome, Animate.css)
-│   ├── navbar.html      # Navigation bar
-│   ├── footer.html      # Footer with social links
+│   ├── blog/            # Blog components (index.html, post-card.html, search.html, tags.html)
+│   ├── head.html        # <head>: theme script, Pixelify Sans font, stylesheet, site.js
+│   ├── icons.svg        # Pixel-art icon sprite (<symbol id="icon-…">)
+│   ├── menubar.html     # Menu bar: logo menu, page links, theme toggle, clock
+│   ├── footer.html      # Desktop icons for social links (social.html)
 │   ├── landing.html     # Homepage content
-│   └── scripts.html     # JS includes (Bootstrap, wow.js)
+│   └── 404.html         # Alert-box 404 page
 ├── _layouts/            # Page templates
 │   ├── default.html     # Base layout
 │   ├── page.html        # Standard page
 │   └── post.html        # Blog post with metadata
 ├── _sass/               # SCSS partials (imported via main.scss)
+│   ├── _variables.scss  # Fonts, sizes, and color/motion tokens (CSS custom properties)
+│   ├── _window.scss     # Window chrome and opening animation
+│   ├── _motion.scss     # Keyframes and prefers-reduced-motion handling
 │   └── main.scss        # Imports all partials
 ├── assets/
 │   ├── css/style.scss   # Entry point (imports _sass/main.scss)
-│   └── js/theme.js      # Dark/light theme toggle
+│   └── js/
+│       ├── theme.js     # Dark/light theme (runs in <head>)
+│       └── site.js      # Window zoom/collapse, menus, clock, dithered portrait
 ├── pages/               # Site pages
 │   ├── index.html       # Homepage (permalink: /)
 │   ├── about.md         # About page (permalink: /about/)
@@ -94,7 +100,7 @@ install `faraday-retry` gem" is expected and harmless.
 ## Key Configuration (_config.yml)
 
 - **Plugins:** `jemoji` (emoji support)
-- **nav_exclude:** Pages excluded from navbar (tags, 404, index)
+- **nav_exclude:** Pages excluded from the menu bar (tags, 404, index, search.json)
 - **Author info:** Name, image, email, social handles (github, linkedin, mastodon)
 - **Defaults:** Projects collection uses `page` layout
 
@@ -116,7 +122,8 @@ weight: 4  # navbar order
 ### New Data Entry
 
 Edit YAML files in `_data/`.
-Skills use `name`, `percentage`, `color` fields.
+Skills use `section_name` and `entries` (each with `name`).
+Social links in `social-media.yml` use `url`, `label`, and `glyph` (an icon id from `_includes/icons.svg`).
 Timeline uses `title`, `from`, `to`, `description`.
 
 ### Styling
@@ -128,8 +135,11 @@ Timeline uses `title`, `from`, `to`, `description`.
 3. Only edit CSS in `_sass/` when the desired effect cannot be accomplished in pure Markdown or HTML
 4. Simplicity and maintainability should be prioritized
 
-Variables in `_variables.scss`.
-Theme colors in `_theme.scss` and `_theme-dark.scss`.
+The design is a modern take on classic Mac System 6/7: a 1-bit palette (ink on paper) with one accent,
+pinstriped windows, a menu bar, and pixel icons.
+Colors and motion timings are CSS custom properties in `_variables.scss`; the dark theme swaps them under `[data-theme="dark"]`.
+Animations follow the 12 principles of animation and must stay off under `prefers-reduced-motion` (see `_motion.scss`).
+Pixel icons in `_includes/icons.svg` use `currentColor` for ink and `--icon-paper` for fill.
 
 ## CI/CD
 
@@ -139,8 +149,9 @@ GitHub Pages builds Jekyll sites using the `github-pages` gem version specified 
 
 ## Dependencies
 
-- External CDNs: Bootstrap 5.3.7, Font Awesome 6.7.2, Animate.css 4.1.1, wow.js 1.1.2
-- Google Fonts: Poppins, Chicago (via cdnfonts)
+- No CSS or JS frameworks; plain SCSS and vanilla JavaScript
+- Google Fonts: Pixelify Sans
+- Simple-Jekyll-Search 1.10.0 (jsDelivr) on the blog page
 
 ## Trust These Instructions
 
