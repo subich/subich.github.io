@@ -1,6 +1,8 @@
 // Pixelify Sans (SIL Open Font License, see assets/fonts/OFL.txt), hosted with
 // the site. One variable file covers weights 400 to 700, cut down to Latin
 // characters. Other scripts fall back to the next font in $font-chrome.
+// The font's "fi" and "fl" ligatures are left out of the file: at pixel
+// sizes "fi" reads like "A" ("figure" looked like "Agure").
 @font-face {
   font-family: "Pixelify Sans";
   font-style: normal;
