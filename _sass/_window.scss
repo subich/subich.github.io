@@ -7,6 +7,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
+
   // A fixed size that follows the browser window: it fills the space under
   // the menu bar, and its content scrolls inside it
   height: 100%;
@@ -48,11 +49,14 @@
   &::before {
     content: "";
     position: absolute;
-    left: 4px;
-    right: 4px;
-    top: 6px;
-    bottom: 6px;
-    background: repeating-linear-gradient(to bottom, var(--ink) 0, var(--ink) 1px, transparent 1px, transparent 2px);
+    inset: 6px 4px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--ink) 0,
+      var(--ink) 1px,
+      transparent 1px,
+      transparent 2px
+    );
     transform-origin: 50% 50%;
     pointer-events: none;
   }
@@ -87,6 +91,7 @@
   padding: 0;
   border: 1px solid var(--ink);
   background: var(--paper);
+
   // A ring of paper so the box sits cleanly on the stripes
   box-shadow: 0 0 0 2px var(--paper);
   cursor: pointer;
@@ -106,7 +111,7 @@
 
   // Exaggeration: pressing a box bursts it outward a little
   &:active {
-    transform: scale(.82);
+    transform: scale(0.82);
   }
 }
 
@@ -155,7 +160,9 @@
   min-height: 0;
   display: grid;
   grid-template-rows: 1fr;
-  transition: grid-template-rows var(--t-slow) var(--ease-in-out), visibility 0s linear 0s;
+  transition:
+    grid-template-rows var(--t-slow) var(--ease-in-out),
+    visibility 0s linear 0s;
 
   &:focus {
     outline: none;
@@ -164,14 +171,15 @@
   .is-shaded & {
     grid-template-rows: 0fr;
     visibility: hidden;
-    transition: grid-template-rows var(--t-slow) var(--ease-in-out), visibility 0s linear var(--t-slow);
+    transition:
+      grid-template-rows var(--t-slow) var(--ease-in-out),
+      visibility 0s linear var(--t-slow);
   }
 }
 
 .window-content {
   min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   padding: 28px 40px 44px;

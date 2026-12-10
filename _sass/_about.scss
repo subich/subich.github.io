@@ -13,7 +13,9 @@
   border: 1px solid var(--ink);
   box-shadow: 2px 2px 0 var(--shadow);
   background: var(--paper);
-  transition: transform var(--t-med) var(--ease-spring), box-shadow var(--t-med) var(--ease-out);
+  transition:
+    transform var(--t-med) var(--ease-spring),
+    box-shadow var(--t-med) var(--ease-out);
 
   // Lifts off the desk a little on hover
   &:hover {
@@ -34,7 +36,7 @@
 .panel-list {
   margin: 0;
   padding: 10px 12px 12px 28px;
-  font-size: .95rem;
+  font-size: 0.95rem;
 
   li {
     margin: 2px 0;
@@ -71,13 +73,15 @@
     content: "";
     position: absolute;
     left: -27px;
-    top: .45em;
+    top: 0.45em;
     width: 12px;
     height: 12px;
     border: 1px solid var(--ink);
     background: var(--paper);
     box-shadow: 2px 2px 0 var(--shadow);
-    transition: background-color var(--t-fast) linear, transform var(--t-med) var(--ease-spring);
+    transition:
+      background-color var(--t-fast) linear,
+      transform var(--t-med) var(--ease-spring);
   }
 
   &:first-child::before {

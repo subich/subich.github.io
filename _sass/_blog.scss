@@ -44,7 +44,9 @@
   position: relative;
   color: var(--ink);
   text-decoration: none;
-  transition: background-color var(--t-fast) linear, color var(--t-fast) linear;
+  transition:
+    background-color var(--t-fast) linear,
+    color var(--t-fast) linear;
 
   // Selection: rows invert, like a highlighted file
   &:hover,
@@ -70,7 +72,7 @@
   display: block;
   margin-top: 2px;
   font-family: $font-body;
-  font-size: .92rem;
+  font-size: 0.92rem;
   font-weight: 400;
   color: var(--muted);
 }
@@ -165,7 +167,9 @@
   font-size: 13px;
   color: var(--ink);
   text-decoration: none;
-  transition: background-color var(--t-fast) linear, color var(--t-fast) linear;
+  transition:
+    background-color var(--t-fast) linear,
+    color var(--t-fast) linear;
 
   &:hover {
     background: var(--ink);

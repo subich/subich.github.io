@@ -1,16 +1,5 @@
 @charset "utf-8";
 
 // Import partials from `sass_dir` (defaults to `_sass`)
-@import "variables",
-        "base",
-        "desktop",
-        "menubar",
-        "window",
-        "controls",
-        "landing",
-        "blog",
-        "markdown",
-        "about",
-        "404",
-        "syntax",
-        "motion";
+@import "variables", "base", "desktop", "menubar", "window", "controls", "landing", "blog",
+  "markdown", "about", "404", "syntax", "motion";

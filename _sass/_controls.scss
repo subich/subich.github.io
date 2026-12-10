@@ -33,7 +33,7 @@
   &:active {
     background: var(--ink);
     color: var(--paper);
-    transform: scale(.96, .92);
+    transform: scale(0.96, 0.92);
     transition-duration: var(--t-fast);
   }
 }
@@ -41,7 +41,9 @@
 // The default button wears a thick outer ring
 .btn-default {
   margin: 4px;
-  box-shadow: 0 0 0 2px var(--paper), 0 0 0 5px var(--ink);
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 5px var(--ink);
   border-radius: 8px;
 }
 

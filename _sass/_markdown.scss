@@ -21,7 +21,7 @@
   .emoji {
     width: 1.1em;
     height: 1.1em;
-    vertical-align: -.15em;
+    vertical-align: -0.15em;
   }
 
   .video {
@@ -56,7 +56,7 @@
   pre,
   code {
     font-family: $font-mono;
-    font-size: .88em;
+    font-size: 0.88em;
   }
 
   pre {
@@ -72,7 +72,7 @@
   }
 
   code.highlighter-rouge {
-    padding: .1em .4em;
+    padding: 0.1em 0.4em;
     background: var(--code-bg);
     border: 1px solid var(--muted);
   }
@@ -85,7 +85,7 @@
 
   blockquote {
     margin: 0 0 1.2em;
-    padding: .2em 1em;
+    padding: 0.2em 1em;
     border-left: 3px solid var(--ink);
     color: var(--muted);
   }

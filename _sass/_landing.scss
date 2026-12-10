@@ -7,6 +7,7 @@
   grid-template-columns: 168px 1fr;
   gap: 36px;
   align-items: center;
+
   // Sits in the middle of the window however tall the browser is
   align-content: center;
   min-height: 100%;
@@ -68,7 +69,7 @@
   margin: 0 0 6px;
   font-size: 2.4rem;
   font-weight: 700;
-  letter-spacing: .01em;
+  letter-spacing: 0.01em;
 
   @media (max-width: $bp-small) {
     font-size: 2rem;
@@ -95,7 +96,9 @@
   font-weight: 500;
   transform: rotate(-2deg);
   transform-origin: 50% 0;
-  transition: transform var(--t-slow) var(--ease-spring), box-shadow var(--t-med) var(--ease-out);
+  transition:
+    transform var(--t-slow) var(--ease-spring),
+    box-shadow var(--t-med) var(--ease-out);
 
   &::before {
     content: "\201C";

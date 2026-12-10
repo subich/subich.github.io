@@ -11,8 +11,12 @@
   padding: 22px 24px 18px;
   background: var(--paper);
   border: 1px solid var(--ink);
+
   // Classic double-ring alert frame
-  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--ink), 4px 4px 0 4px var(--shadow);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 4px var(--ink),
+    4px 4px 0 4px var(--shadow);
 
   @media (max-width: $bp-small) {
     grid-template-columns: 1fr;

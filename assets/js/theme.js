@@ -42,12 +42,14 @@ function initMotion() {
   }
 }
 
+// Called from the theme button's onclick in _includes/menubar.html
+/* exported toggleTheme */
 function toggleTheme() {
   const newTheme = getTheme() === themes.DARK ? themes.LIGHT : themes.DARK;
   setTheme(newTheme);
   try {
     localStorage.setItem(STORAGE_KEY, newTheme);
-  } catch (e) {
+  } catch {
     // Storage can be off (private windows, embedded frames); the toggle still works.
   }
 }
@@ -55,7 +57,7 @@ function toggleTheme() {
 function readSaved() {
   try {
     return localStorage.getItem(STORAGE_KEY);
-  } catch (e) {
+  } catch {
     return null;
   }
 }

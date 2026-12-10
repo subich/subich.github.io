@@ -7,9 +7,15 @@
 // ---------------------------------------------------------------------------
 
 $font-chrome: "Pixelify Sans", "Chicago", ui-monospace, "SFMono-Regular", Menlo, monospace;
-$font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-body:
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  Roboto,
+  "Helvetica Neue",
+  Arial,
+  sans-serif;
 $font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-
 $menubar-height: 30px;
 $window-max: 760px;
 $radius-screen: 10px;
@@ -17,25 +23,25 @@ $bp-small: 560px;
 $bp-wide: 980px;
 
 :root {
-  --paper: #ffffff;
-  --ink: #111111;
-  --muted: #555555;
+  --paper: #fff;
+  --ink: #111;
+  --muted: #555;
   --accent: #2f52f5;
-  --accent-ink: #ffffff;
+  --accent-ink: #fff;
   --note: #fff3a6;
   --desk: #cfd0d8;
   --desk-dot: #9c9eac;
-  --shadow: #111111;
+  --shadow: #111;
   --code-bg: #f6f6f6;
 
   // Motion: timing (principle 9) and easing (principle 6)
   --t-fast: 120ms;
   --t-med: 240ms;
   --t-slow: 420ms;
-  --ease-out: cubic-bezier(.2, .8, .2, 1);
-  --ease-in: cubic-bezier(.55, 0, .85, .35);
-  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
-  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.55, 0, 0.85, 0.35);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   color-scheme: light;
 }
@@ -49,7 +55,7 @@ $bp-wide: 980px;
   --note: #3b3720;
   --desk: #232329;
   --desk-dot: #3b3b45;
-  --shadow: #000000;
+  --shadow: #000;
   --code-bg: #202020;
 
   color-scheme: dark;

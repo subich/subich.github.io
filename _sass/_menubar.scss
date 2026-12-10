@@ -23,12 +23,20 @@
 
   &::before {
     left: 0;
-    background: radial-gradient(circle at 100% 100%, transparent ($radius-screen - 0.5px), #000 $radius-screen);
+    background: radial-gradient(
+      circle at 100% 100%,
+      transparent ($radius-screen - 0.5px),
+      #000 $radius-screen
+    );
   }
 
   &::after {
     right: 0;
-    background: radial-gradient(circle at 0 100%, transparent ($radius-screen - 0.5px), #000 $radius-screen);
+    background: radial-gradient(
+      circle at 0 100%,
+      transparent ($radius-screen - 0.5px),
+      #000 $radius-screen
+    );
   }
 }
 
@@ -55,12 +63,15 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--t-fast) linear, color var(--t-fast) linear;
+  transition:
+    background-color var(--t-fast) linear,
+    color var(--t-fast) linear;
 
   &:hover,
   &[aria-expanded="true"] {
     background: var(--ink);
     color: var(--paper);
+
     --icon-paper: var(--ink);
   }
 
@@ -112,7 +123,9 @@
     width: 17px;
     height: 17px;
     transform-origin: 50% 190%;
-    transition: transform var(--t-slow) var(--ease-spring), opacity var(--t-med) linear;
+    transition:
+      transform var(--t-slow) var(--ease-spring),
+      opacity var(--t-med) linear;
   }
 }
 
