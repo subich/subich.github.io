@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // Banksy, an American Eskimo dog, sits on the desktop while the window is
-// closed. He's drawn side on, on a 32 by 30 pixel grid, and always stays
-// white in either theme, like the real one.
+// closed. He's drawn on a 34 by 30 pixel grid and always stays white, in
+// either theme, like the real one.
 //
 // Motion, by principle of animation:
 // - squash and stretch, arcs: he hops in and lands with a squash
@@ -36,17 +36,11 @@
 
 .banksy-art {
   display: block;
-  width: 64px;
+  width: 68px;
   height: 60px;
   overflow: visible;
   shape-rendering: crispEdges;
   transform-origin: 50% 100%;
-
-  // Three screen pixels to each of his on wider screens, for a crisper dog
-  @media (min-width: $bp-small) {
-    width: 96px;
-    height: 90px;
-  }
 }
 
 .banksy-fur {
@@ -63,7 +57,7 @@
 
 .banksy-tail {
   transform-box: view-box;
-  transform-origin: 24px 14px;
+  transform-origin: 23.5px 21.5px;
 }
 
 .banksy-heart {
