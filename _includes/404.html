@@ -4,32 +4,26 @@
 
 {% include head.html %}
 
-<body class="bootstrap bg-body-secondary">
+<body class="desktop">
+  {% include icons.svg %}
 
-  <div class="dialog container-sm border border-dark bg-light rounded-3 mt-5">
+  {% include menubar.html %}
 
-    <div class="row p-3">
-
-      <div class="col-md-2">{% include bomb.svg %}</div>
-
-      <div class="col p-5 text-center">
-
-        <h3 class="row main-text">Page not found!</h3>
-
-        <div class="row">
-
-          <span class="col"></span>
-          <a class="col-3 align-self-end btn btn-outline-dark" href="{{ site.baseurl }}/">
-              Return Home
-          </a>
-
-        </div>
-
+  <main class="desktop-main desktop-main-centered">
+    <div class="alert" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-text" data-alert>
+      <div class="alert-icon" aria-hidden="true">
+        <svg class="pixel-icon bomb" viewBox="0 0 16 20"><use href="#icon-bomb"></use></svg>
+        <span class="bomb-spark"></span>
       </div>
-
+      <div class="alert-body">
+        <h1 class="alert-title" id="alert-title">Page not found.</h1>
+        <p id="alert-text">The page you asked for isn't here. It may have moved, or the link may be wrong.</p>
+        <p class="button-row button-row-end">
+          <a class="btn btn-default" href="{{ '/' | relative_url }}" autofocus>Return Home</a>
+        </p>
+      </div>
     </div>
-
-  </div>
+  </main>
 
 </body>
 

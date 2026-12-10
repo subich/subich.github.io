@@ -1,13 +1,56 @@
-$primary:   #007bff;
-$secondary: #6c757d;
-$success:   #28a745;
-$info:      #17a2b8;
-$warning:   #ffc107;
-$danger:    #dc3545;
-$light:     #f8f9fa;
-$dark:      #343a40;
+// ---------------------------------------------------------------------------
+// Design tokens
+//
+// A 1-bit palette (ink on paper) with one modern accent, in the spirit of
+// System 6/7. Colors live in CSS custom properties so the dark theme can
+// swap them at runtime.
+// ---------------------------------------------------------------------------
 
-$text-black: #343a40;
-$text-white: rgba(white, .9);
+$font-chrome: "Pixelify Sans", "Chicago", ui-monospace, "SFMono-Regular", Menlo, monospace;
+$font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
-$rounded-borders: 15px;
+$menubar-height: 30px;
+$window-max: 760px;
+$radius-screen: 10px;
+$bp-small: 560px;
+$bp-wide: 980px;
+
+:root {
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #555555;
+  --accent: #2f52f5;
+  --accent-ink: #ffffff;
+  --note: #fff3a6;
+  --desk: #cfd0d8;
+  --desk-dot: #9c9eac;
+  --shadow: #111111;
+  --code-bg: #f6f6f6;
+
+  // Motion: timing (principle 9) and easing (principle 6)
+  --t-fast: 120ms;
+  --t-med: 240ms;
+  --t-slow: 420ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in: cubic-bezier(.55, 0, .85, .35);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #141416;
+  --ink: #ececec;
+  --muted: #a6a6ad;
+  --accent: #8fa3ff;
+  --accent-ink: #0b0b0c;
+  --note: #3b3720;
+  --desk: #232329;
+  --desk-dot: #3b3b45;
+  --shadow: #000000;
+  --code-bg: #202020;
+
+  color-scheme: dark;
+}

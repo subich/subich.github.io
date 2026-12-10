@@ -1,11 +1,62 @@
-.dialog {
-  max-width: 600px;
-  font-family: "Chicago";
+// ---------------------------------------------------------------------------
+// 404: an alert box with a bomb
+// ---------------------------------------------------------------------------
 
-  .main-text {
-    height: 80%;
+.alert {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 24px;
+  max-width: 520px;
+  width: 100%;
+  padding: 22px 24px 18px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  // Classic double-ring alert frame
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--ink), 4px 4px 0 4px var(--shadow);
+
+  @media (max-width: $bp-small) {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+
+    .button-row-end {
+      justify-content: center;
+    }
   }
-  .btn {
-    min-width: 150px;
+
+  // Anticipation then exaggeration: it pops up, then shakes its head
+  .motion-ok & {
+    animation:
+      alert-pop var(--t-slow) var(--ease-spring) 150ms both,
+      alert-shake 600ms var(--ease-in-out) 700ms;
   }
+}
+
+.alert-icon {
+  position: relative;
+  width: 64px;
+  height: 80px;
+
+  .bomb {
+    width: 64px;
+    height: 80px;
+  }
+}
+
+// Secondary action: the fuse sparks
+.bomb-spark {
+  position: absolute;
+  left: 40px;
+  top: -4px;
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 50% 0 / 2px 100% no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 0 50% / 100% 2px no-repeat;
+  animation: spark 700ms steps(3) infinite;
+}
+
+.alert-title {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
 }

@@ -1,0 +1,150 @@
+// The desktop: a soft 1-bit dot pattern with rounded "screen" corners up top
+.desktop {
+  background-color: var(--desk);
+  background-image:
+    radial-gradient(var(--desk-dot) 0.75px, transparent 0.9px),
+    radial-gradient(var(--desk-dot) 0.75px, transparent 0.9px);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+  display: flex;
+  flex-direction: column;
+  // The desktop is exactly one screen tall; pages scroll inside their window
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: $menubar-height;
+
+  // On very short screens (a phone turned sideways) the desktop scrolls
+  // instead, so the window keeps a usable height
+  @media (max-height: 460px) {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+}
+
+.desktop-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: $window-max + 48px;
+  margin: 0 auto;
+  padding: 28px 24px 24px;
+
+  @media (max-width: $bp-small) {
+    padding: 12px 10px 10px;
+  }
+
+  @media (max-height: 460px) {
+    flex: none;
+  }
+}
+
+.desktop-main-centered {
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+// Desktop icons (social links). A column on the right on wide screens,
+// a row under the window on smaller ones.
+.desktop-footer {
+  flex: none;
+  padding: 0 12px 16px;
+
+  @media (max-width: $bp-small) {
+    padding-bottom: 10px;
+  }
+}
+
+.desktop-icons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+
+  @media (min-width: $bp-wide) {
+    position: fixed;
+    top: $menubar-height + 28px;
+    right: 24px;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 64px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  .pixel-icon {
+    width: 28px;
+    height: 28px;
+    transform-origin: 50% 100%;
+    transition: transform var(--t-med) var(--ease-spring);
+  }
+
+  // Secondary action: a small hop on hover
+  &:hover .pixel-icon,
+  &:focus-visible .pixel-icon {
+    transform: translateY(-3px);
+  }
+
+  // Squash and stretch: the icon squashes on press and springs back on release
+  &:active .pixel-icon {
+    transform: scale(1.14, .82);
+    transition-duration: var(--t-fast);
+    transition-timing-function: var(--ease-out);
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    .desktop-icon-label {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.desktop-icon-label {
+  font-family: $font-chrome;
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 1px 3px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color var(--t-fast) linear, color var(--t-fast) linear;
+
+  .desktop-icon:hover &,
+  .desktop-icon:active & {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+// The icon a closed home window leaves behind
+.reopen-icon {
+  align-self: center;
+  margin: 24px 0 0;
+
+  &[hidden] {
+    display: none;
+  }
+}

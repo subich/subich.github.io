@@ -1,23 +1,19 @@
 <!-- Simple-Jekyll-Search https://github.com/christian-fei/Simple-Jekyll-Search -->
 
-<div class="input-group mt-5 px-3">
-  <input id="search-input" type="text" class="form-control search-box" placeholder="Search posts..">
-  <span class="input-group-text border border-primary bg-primary text-white">
-    <i class="fas fa-search"></i>
-  </span>
-  <button class="btn btn-outline-primary me-1" onclick="location.href = '{{ '/blog/tags' | relative_url }}';">
-    <i class="fas fa-tags"></i>
-  </button>
+<div class="toolbar">
+  <label class="visually-hidden" for="search-input">Search posts</label>
+  <input id="search-input" class="field" type="search" placeholder="Search posts…" autocomplete="off">
+  <a class="btn btn-small" href="{{ '/blog/tags' | relative_url }}">Tags</a>
 </div>
-<ul class="px-3" id="results-container"></ul>
+<ul class="list-view search-results" id="results-container" aria-live="polite"></ul>
 
 <script src="https://cdn.jsdelivr.net/npm/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js" integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n" crossorigin="anonymous"></script>
 <script>
-  var sjs = SimpleJekyllSearch({
-        searchInput: document.getElementById('search-input'),
-        resultsContainer: document.getElementById('results-container'),
-        searchResultTemplate: '<a href="{url}" class="list-group-item list-group-item-action">{title}</a>',
-        noResultsText: '<li class="list-group-item list-group-item-action disabled">No results found</li>',
-        json: '{{ '/search.json' | relative_url }}'
-      })
+  SimpleJekyllSearch({
+    searchInput: document.getElementById('search-input'),
+    resultsContainer: document.getElementById('results-container'),
+    searchResultTemplate: '<li><a class="list-row" href="{url}"><span class="list-name">{title}</span><span class="list-date">{date}</span></a></li>',
+    noResultsText: '<li class="list-empty">No matching posts.</li>',
+    json: '{{ '/search.json' | relative_url }}'
+  });
 </script>

@@ -1,26 +1,174 @@
-.search-box {
-  box-shadow: none !important;
+// ---------------------------------------------------------------------------
+// Blog: a list view, like a folder window
+// ---------------------------------------------------------------------------
+
+.list-view-frame {
+  border: 1px solid var(--ink);
 }
 
-.post.card {
-  border-radius: $rounded-borders;
-  text-decoration: none !important;
-  padding: 15px;
-  height: 100%;
+.list-view-header,
+.list-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 6px 12px;
+}
 
-  .card-footer {
-    font-size: 14px;
-    margin: 0 -15px -15px -15px;
-    padding: 15px 35px;
+.list-view-header {
+  border-bottom: 1px solid var(--ink);
+
+  // On a phone the date moves under the name, so the header names one column
+  @media (max-width: $bp-small) {
+    span + span {
+      display: none;
+    }
+  }
+
+  font-family: $font-chrome;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.list-view {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li + li {
+    border-top: 1px dotted var(--muted);
   }
 }
 
-.post-metadata {
-  font-size: 14px;
-  margin-top: -6px;
+.list-row {
+  position: relative;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color var(--t-fast) linear, color var(--t-fast) linear;
 
-  .tag:hover {
-    background-color: $primary;
-    color: white !important;
+  // Selection: rows invert, like a highlighted file
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    background: var(--ink);
+    color: var(--paper);
+
+    .list-description,
+    .list-date {
+      color: inherit;
+    }
+  }
+}
+
+.list-name {
+  font-family: $font-chrome;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.list-description {
+  display: block;
+  margin-top: 2px;
+  font-family: $font-body;
+  font-size: .92rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.list-date {
+  font-family: $font-chrome;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: $bp-small) {
+  .list-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+.list-empty {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  font-family: $font-chrome;
+  color: var(--muted);
+}
+
+.list-view-status {
+  margin: 0;
+  padding: 4px 12px;
+  border-top: 1px solid var(--ink);
+  font-family: $font-chrome;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.search-results {
+  &:not(:empty) {
+    margin: -4px 0 20px;
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--shadow);
+  }
+
+  .list-empty {
+    padding: 12px 16px;
+  }
+}
+
+// Tags page
+.tag-group + .tag-group {
+  margin-top: 28px;
+}
+
+.tag-heading {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+
+  &::before {
+    content: "#";
+    color: var(--muted);
+    margin-right: 2px;
+  }
+}
+
+.tag-group .list-view {
+  border: 1px solid var(--ink);
+}
+
+// Posts
+.post-title {
+  margin-bottom: 8px;
+}
+
+.post-metadata {
+  font-family: $font-chrome;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px solid var(--ink);
+  font-family: $font-chrome;
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color var(--t-fast) linear, color var(--t-fast) linear;
+
+  &:hover {
+    background: var(--ink);
+    color: var(--paper);
   }
 }

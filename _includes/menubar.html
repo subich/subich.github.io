@@ -1,0 +1,61 @@
+{%- comment -%} Pages shown in the menu bar, ordered by `weight` {%- endcomment -%}
+{%- assign html_pages = site.html_pages | sort: 'weight' -%}
+{%- assign filtered_pages = "" | split: "" -%}
+{%- for html_page in html_pages -%}
+  {%- assign exclude = false -%}
+  {%- for exclude_path in site.nav_exclude -%}
+    {%- if exclude_path == html_page.path -%}
+      {%- assign exclude = true -%}
+      {%- break -%}
+    {%- elsif exclude_path contains '**' -%}
+      {%- assign match = exclude_path | remove: '**' -%}
+      {%- if html_page.path contains match -%}
+        {%- assign exclude = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- unless exclude or html_page.title == nil -%}
+    {%- assign filtered_pages = filtered_pages | push: html_page -%}
+  {%- endunless -%}
+{%- endfor -%}
+
+<header class="menubar">
+  <nav class="menubar-inner" aria-label="Main">
+
+    {%- assign home_current = false -%}
+    {%- if page.url == '/' -%}{%- assign home_current = true -%}{%- endif %}
+    <a class="menu-title menu-logo{% if home_current %} is-current{% endif %}" href="{{ '/' | relative_url }}"{% if home_current %} aria-current="page"{% endif %}>
+      <svg class="pixel-icon sparkle" viewBox="0 0 15 15" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+      <span class="visually-hidden">Home</span>
+    </a>
+
+    {%- for html_page in filtered_pages -%}
+      {%- if html_page.external_url -%}
+        {%- assign url = html_page.external_url -%}
+      {%- else -%}
+        {%- assign url = html_page.url | relative_url -%}
+      {%- endif -%}
+      {%- comment -%} The page itself is "page"; a post or the tags page marks its section, Blog, as "true" {%- endcomment -%}
+      {%- assign current = false -%}
+      {%- if page.url == html_page.url -%}
+        {%- assign current = "page" -%}
+      {%- elsif page.url contains html_page.url -%}
+        {%- assign current = "true" -%}
+      {%- endif %}
+    <a class="menu-title{% if current %} is-current{% endif %}" href="{{ url }}"{% if current %} aria-current="{{ current }}"{% endif %}{% if html_page.external_url and site.open_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ html_page.title }}</a>
+    {%- endfor %}
+
+    <span class="menubar-spacer"></span>
+
+    <button id="theme-toggler" class="menu-title theme-toggle" type="button" aria-label="Switch to dark theme" onclick="toggleTheme()">
+      <span class="theme-icons" aria-hidden="true">
+        <svg class="pixel-icon theme-sun" viewBox="0 0 15 15"><use href="#icon-sun"></use></svg>
+        <svg class="pixel-icon theme-moon" viewBox="0 0 16 16"><use href="#icon-moon"></use></svg>
+      </span>
+    </button>
+
+    <time class="menu-clock" data-clock aria-hidden="true"></time>
+
+  </nav>
+</header>

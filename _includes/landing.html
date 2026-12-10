@@ -1,24 +1,15 @@
-<div class="row justify-content-center align-items-center p-4" style="min-height: 80vh;">
-  <div class="col-lg-8 col-md-10">
-    <div class="row align-items-center">
-      <!-- Profile image -->
-      <div class="col-md-4 text-center pe-md-4">
-        <div id="container" class="my-2">
-          <div id="dummy"></div>
-          <div id="element">
-            <img src="https://github.com/{{ site.author.github }}.png"
-              alt="{{ site.author.name }} profile photo"
-              class="circle-image wow animate__animated animate__slideInLeft"
-              data-wow-delay=".1s">
-          </div>
-        </div>
-      </div>
+<section class="hello">
 
-      <!-- Introduction text -->
-      <div class="col-md-8 text-start ps-md-4">
-        <p class="text-body-secondary wow animate__animated animate__slideInRight" data-wow-delay=".15s">{{ site.tagline }}</p>
-        <p class="text-body-secondary wow animate__animated animate__slideInRight" data-wow-delay=".2s">{{ site.description }}</p>
-      </div>
-    </div>
+  <figure class="portrait" data-portrait>
+    <img src="https://avatars.githubusercontent.com/{{ site.author.github }}?s=320"
+      alt="{{ site.author.name }} profile photo"
+      width="160" height="160" crossorigin="anonymous" decoding="async">
+  </figure>
+
+  <div class="hello-text">
+    <h1 class="hello-name">{{ site.title }}</h1>
+    <p class="hello-description">{{ site.description }}</p>
+    <p class="note" data-note>{{ site.tagline | remove: '"' }}</p>
   </div>
-</div>
+
+</section>
