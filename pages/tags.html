@@ -2,29 +2,26 @@
 layout: null
 permalink: /blog/tags
 ---
-{%- comment -%}
-  Tags used to have a page of their own. They now filter the blog list, so old
-  links such as /blog/tags#rust land on /blog/?tag=rust instead.
-{%- endcomment -%}
-{%- assign blog_url = '/blog/' | relative_url -%}
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Tags used to have their own page. Links like /blog/tags#rust now open /blog/?tag=rust -->
     <meta charset="utf-8">
     <title>Tags · {{ site.title }}</title>
     <meta name="robots" content="noindex">
-    <link rel="canonical" href="{{ blog_url | absolute_url }}">
+    <link rel="canonical" href="{{ '/blog/' | absolute_url }}">
     <script>
       (function () {
+        var blog = document.querySelector('link[rel="canonical"]').href;
         var tag = decodeURIComponent(location.hash.slice(1));
-        location.replace('{{ blog_url }}' + (tag ? '?tag=' + encodeURIComponent(tag) : ''));
+        location.replace(blog + (tag ? "?tag=" + encodeURIComponent(tag) : ""));
       })();
     </script>
     <noscript>
-      <meta http-equiv="refresh" content="0; url={{ blog_url }}">
+      <meta http-equiv="refresh" content="0; url={{ '/blog/' | relative_url }}">
     </noscript>
   </head>
   <body>
-    <p>Tags are now on the <a href="{{ blog_url }}">blog page</a>.</p>
+    <p>Tags are now on the <a href="{{ '/blog/' | relative_url }}">blog page</a>.</p>
   </body>
 </html>
