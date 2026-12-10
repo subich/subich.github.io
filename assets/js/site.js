@@ -412,19 +412,7 @@
     apply({ animate: false });
   }
 
-  // -------------------------------------------------------------------------
-  // Tags used to have a page of their own. Old links such as /blog/tags#rust
-  // land there, so send them on to the filtered blog list (/blog/?tag=rust).
-  // -------------------------------------------------------------------------
-  function initTagsRedirect() {
-    const link = document.querySelector("[data-tags-redirect]");
-    if (!link) return;
-    const tag = decodeURIComponent(window.location.hash.slice(1));
-    window.location.replace(link.href + (tag ? "?tag=" + encodeURIComponent(tag) : ""));
-  }
-
   function init() {
-    initTagsRedirect();
     initWindow();
     initClock();
     initPortrait();

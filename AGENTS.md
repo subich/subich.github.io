@@ -93,7 +93,6 @@ install `faraday-retry` gem" is expected and harmless.
 │   ├── index.html       # Homepage (permalink: /)
 │   ├── about.md         # About page (permalink: /about/)
 │   ├── blog.html        # Blog listing with search and tag filters
-│   ├── tags.html        # Redirects old /blog/tags#tag links to /blog/?tag=tag
 │   └── 404.html
 ├── Gemfile              # Ruby dependencies (github-pages gem, html-proofer for tests)
 ├── package.json         # Prettier, ESLint and Stylelint, with npm scripts for each check
