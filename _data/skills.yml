@@ -1,6 +1,5 @@
 - section_name: Skills
   entries:
-    - name: Problem Solving
     - name: Functional Programming
     - name: Object-Oriented Programming
     - name: Application Architecture
@@ -11,11 +10,11 @@
     - name: Python
     - name: SQL
     - name: Shell Scripting
-    - name: Javascript
+    - name: JavaScript
     - name: HTML / CSS
     - name: Rust
     - name: C
-    - name: GO
+    - name: Go
 
 - section_name: Technologies
   entries:

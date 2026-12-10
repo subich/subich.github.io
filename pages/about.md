@@ -2,26 +2,18 @@
 layout: page
 title: About
 permalink: /about/
-weight: 3
+weight: 2
+description: Stefan Subich is a self-taught software engineer building data tools for healthcare.
 ---
 
-Hi I am **{{ site.author.name }}** :wave:,<br>
+Hi, I'm **{{ site.author.name }}** :wave:
 
-I am a self-taught software engineer who thrives in an
-environment with complex problems. I have been tinkering with
-technology since I was 8 years old, learning scripting languages
-on my dad’s old Mac.
+I'm a self-taught software engineer who likes hard problems. I started tinkering at 8,
+writing scripts on my dad's old Mac, and I haven't stopped since.
 
-As my curiosity has grown over the years, it has allowed me to
-think beyond my role to propose system enhancements and
-infrastructure innovations that creatively achieve business goals.
-
-My unique business background has given me a competitive
-advantage as a developer by connecting a deep understanding
-of both business needs and technical implementation.
-This knowledge has enabled me to build a strong foundation of
-trust with my leaders, creating a path to architect solutions that
-increase efficiency and explore new opportunities.
+Today I build tools at Clearsense that archive healthcare data from many different source
+systems. Before I wrote code full time, I coordinated supply chain data for retail store
+builds, so I'm at home talking with the people a system is for and then building it.
 
 <div class="panels">
 {% include about/skills.html source=site.data.skills %}
@@ -32,3 +24,5 @@ increase efficiency and explore new opportunities.
 <div class="timeline-wrap">
 {% include about/timeline.html %}
 </div>
+
+The quickest way to reach me is email: [{{ site.author.email }}](mailto:{{ site.author.email }}).
