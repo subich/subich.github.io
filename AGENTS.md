@@ -1,4 +1,4 @@
-# Copilot Instructions for subich.github.io
+# Agent Instructions for subich.github.io
 
 ## Overview
 
