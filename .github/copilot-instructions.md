@@ -84,6 +84,7 @@ install `faraday-retry` gem" is expected and harmless.
 │   └── main.scss        # Imports all partials
 ├── assets/
 │   ├── css/style.scss   # Entry point (imports _sass/main.scss)
+│   ├── fonts/           # Pixelify Sans woff2 and its license (OFL.txt)
 │   └── js/
 │       ├── theme.js     # Dark/light theme (runs in <head>)
 │       └── site.js      # Window zoom/collapse, clock, dithered portrait
@@ -152,7 +153,7 @@ GitHub Pages builds Jekyll sites using the `github-pages` gem version specified 
 ## Dependencies
 
 - No CSS or JS frameworks; plain SCSS and vanilla JavaScript
-- Google Fonts: Pixelify Sans
+- Pixelify Sans, hosted in `assets/fonts/` (one variable woff2, Latin subset, SIL Open Font License in `assets/fonts/OFL.txt`)
 - Simple-Jekyll-Search 1.10.0 (jsDelivr) on the blog page
 
 ## Trust These Instructions
