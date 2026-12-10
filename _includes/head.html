@@ -1,5 +1,9 @@
 <head>
-  {% assign title = page.title | default: site.title | escape %}
+  {%- comment -%} Pages other than home add the site name, as in "About · Stefan Subich" {%- endcomment -%}
+  {% assign title = site.title %}
+  {% if page.title and page.url != '/' %}
+    {% assign title = page.title | append: ' · ' | append: site.title %}
+  {% endif %}
   {% assign description = page.description
     | default: site.description
     | strip_html
@@ -13,13 +17,15 @@
   <meta name="color-scheme" content="light dark">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ title }}">
+  <meta property="og:title" content="{{ title | escape }}">
   <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
   {%- if image %}
     <meta property="og:image" content="{{ image }}">
   {%- endif %}
+  <meta name="twitter:card" content="summary">
 
-  <title>{{ title }}</title>
+  <title>{{ title | escape }}</title>
   <meta name="description" content="{{ description }}">
 
   <link rel="shortcut icon" type="image/x-icon" href="{{ '/assets/favicon.ico' | relative_url }}">

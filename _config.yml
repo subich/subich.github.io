@@ -1,7 +1,8 @@
 title: Stefan Subich
 tagline: I can figure it out.
 description: >-
-  Software Engineer and technology enthusiast.
+  Software engineer building data tools for healthcare.
+url: https://subich.dev
 baseurl: ""
 repository: subich/subich.github.io
 open_new_tab: false # Opens external URLs (external_url) in a new tab, for posts and menu bar pages
@@ -14,6 +15,7 @@ sass:
 
 author:
   name: Stefan Subich
+  image: https://avatars.githubusercontent.com/subich?s=400
   email: s@subich.dev
   github: subich
   linkedin: subich
