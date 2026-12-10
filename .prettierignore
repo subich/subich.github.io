@@ -1,0 +1,17 @@
+# Generated or installed
+_site/
+.jekyll-cache/
+.sass-cache/
+vendor/
+node_modules/
+package-lock.json
+
+# Liquid inside JSON, which no formatter parses
+pages/search.json
+
+# Binary font and its license text
+assets/fonts/
+
+# Syntax themes copied from pygments-css
+_sass/autumn.scss
+_sass/native.scss

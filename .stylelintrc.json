@@ -1,0 +1,36 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "ignoreFiles": [
+    "_site/**",
+    "node_modules/**",
+    "vendor/**",
+    "_sass/autumn.scss",
+    "_sass/native.scss",
+    "assets/css/style.scss"
+  ],
+  "rules": {
+    "media-feature-range-notation": "prefix",
+    "selector-not-notation": null,
+    "no-invalid-position-at-import-rule": null,
+    "property-no-deprecated": [
+      true,
+      {
+        "ignoreProperties": ["clip"]
+      }
+    ],
+    "property-no-vendor-prefix": [
+      true,
+      {
+        "ignoreProperties": ["/^-webkit-(appearance|text-size-adjust|user-select)$/"]
+      }
+    ],
+    "value-keyword-case": [
+      "lower",
+      {
+        "camelCaseSvgKeywords": true,
+        "ignoreProperties": ["/^font/", "/^\\$font/"]
+      }
+    ],
+    "scss/comment-no-empty": null
+  }
+}
