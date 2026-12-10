@@ -1,0 +1,21 @@
+name: PR title
+
+# PRs are squash-merged with the PR title as the commit subject, which the
+# tagging workflow reads, so the title has to be a conventional commit subject.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  conventional:
+    name: Conventional PR title
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the PR title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: .github/scripts/next-version.sh --check-title "$TITLE"

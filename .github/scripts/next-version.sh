@@ -10,11 +10,24 @@
 # Tags follow the repo's style: v prefix, trailing .0 parts left off
 # (v2, v2.1, v2.0.1). Prints nothing when HEAD is already tagged or when no
 # commit since the last tag calls for a new version.
+#
+# next-version.sh --check-title "TITLE" only checks that TITLE is a
+# conventional subject, exiting 1 when it isn't (used on PR titles).
 set -euo pipefail
 
 types='feat|fix|perf|refactor|style|docs|test|build|ci|chore|revert'
 conventional="^(${types})(\([^)]*\))?(!)?: "
 breaking='^BREAKING[ -]CHANGE: '
+
+if [[ ${1:-} == --check-title ]]; then
+  title=${2:-}
+  if [[ $title =~ ${conventional}[^[:space:]] ]]; then
+    echo "Conventional title: $title"
+    exit 0
+  fi
+  echo "::error title=PR title isn't conventional::Use 'type: summary' or 'type(scope): summary' with one of: ${types//|/, }. Add ! after the type for a breaking change. Got: $title"
+  exit 1
+fi
 
 # v2 -> 2.0.0, v2.1 -> 2.1.0, v2.0.1 -> 2.0.1
 normalize() {

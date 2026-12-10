@@ -169,9 +169,11 @@ GitHub Pages builds Jekyll sites using the `github-pages` gem version specified 
 `type(optional scope): summary`, for example `feat(blog): filter posts by tag` or `fix: show "fi" as two letters`.
 
 - Types: `feat`, `fix`, `perf`, `refactor`, `style`, `docs`, `test`, `build`, `ci`, `chore`, `revert`
-- Mark a breaking change with `!` after the type (`feat!: drop old URLs`) or a `BREAKING CHANGE:` footer
+- Mark a breaking change with `!` after the type in the PR title (`feat!: drop old URLs`).
+  Squash commit messages are left blank, so a `BREAKING CHANGE:` footer in the PR body never reaches `main`.
 - The repo only allows squash merges, so the **PR title becomes the commit subject on `main`** that the tagging workflow reads.
   Give every PR a conventional title, and update it if the change's type shifts during review.
+  `.github/workflows/pr-title.yml` fails any PR whose title isn't conventional, and reruns when the title is edited.
 
 ## Dependencies
 
