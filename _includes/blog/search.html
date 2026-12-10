@@ -2,15 +2,9 @@
   Search and tag filters for the blog list. Both filter the list below in place;
   site.js wires them up and keeps the chosen tag in the address (?tag=…).
   They start hidden so nothing shows that can't work without JavaScript.
+  site.tags maps each tag to its posts, so sorting it gives [tag, posts] pairs.
 {%- endcomment -%}
-{%- assign tags = '' -%}
-{%- for post in site.posts -%}
-  {%- if post.tags.size > 0 -%}
-    {%- assign post_tags = post.tags | join: '|' | append: '|' -%}
-    {%- assign tags = tags | append: post_tags -%}
-  {%- endif -%}
-{%- endfor -%}
-{%- assign tags = tags | split: '|' | uniq | sort -%}
+{%- assign tags = site.tags | sort -%}
 
 <div class="blog-filters" data-blog-filters hidden>
   <div class="toolbar">
@@ -32,9 +26,9 @@
           type="button"
           class="tag"
           aria-pressed="false"
-          data-filter-tag="{{ tag | slugify }}"
+          data-filter-tag="{{ tag[0] | slugify }}"
         >
-          {{- tag -}}
+          {{- tag[0] -}}
         </button>
       {%- endfor %}
     </div>

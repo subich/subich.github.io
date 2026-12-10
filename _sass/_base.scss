@@ -95,6 +95,11 @@ svg {
   border: 0;
 }
 
+// Hidden stays hidden, even on elements whose own rules set a display
+[hidden] {
+  display: none !important;
+}
+
 .skip-link {
   position: absolute;
   left: 8px;

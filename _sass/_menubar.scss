@@ -67,8 +67,7 @@
     background-color var(--t-fast) linear,
     color var(--t-fast) linear;
 
-  &:hover,
-  &[aria-expanded="true"] {
+  &:hover {
     background: var(--ink);
     color: var(--paper);
 

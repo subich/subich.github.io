@@ -62,13 +62,12 @@ install `faraday-retry` gem" is expected and harmless.
 ```
 ├── _config.yml          # Jekyll configuration (site title, author, plugins, nav)
 ├── _data/               # YAML data files
-│   ├── programming-skills.yml
-│   ├── other-skills.yml
+│   ├── skills.yml       # Skill panels for About page
 │   ├── timeline.yml     # Work history for About page
 │   └── social-media.yml # Social links config
 ├── _includes/           # Reusable HTML partials
 │   ├── about/           # About page components (skills.html, timeline.html)
-│   ├── blog/            # Blog components (index.html, post-card.html, search.html, tags.html)
+│   ├── blog/            # Blog components (index.html, post-card.html, search.html)
 │   ├── head.html        # <head>: theme script, Pixelify Sans font, stylesheet, site.js
 │   ├── icons.svg        # Pixel-art icon sprite (<symbol id="icon-…">)
 │   ├── menubar.html     # Menu bar: home icon, page links, theme toggle, clock
@@ -89,11 +88,12 @@ install `faraday-retry` gem" is expected and harmless.
 │   ├── fonts/           # Pixelify Sans woff2 and its license (OFL.txt)
 │   └── js/
 │       ├── theme.js     # Dark/light theme (runs in <head>)
-│       └── site.js      # Window zoom/collapse, clock, dithered portrait
+│       └── site.js      # Window zoom/collapse, clock, dithered portrait, blog filters, Banksy
 ├── pages/               # Site pages
 │   ├── index.html       # Homepage (permalink: /)
 │   ├── about.md         # About page (permalink: /about/)
-│   ├── blog.html        # Blog listing
+│   ├── blog.html        # Blog listing with search and tag filters
+│   ├── tags.html        # Redirects old /blog/tags#tag links to /blog/?tag=tag
 │   └── 404.html
 ├── Gemfile              # Ruby dependencies (github-pages gem, html-proofer for tests)
 ├── package.json         # Prettier, ESLint and Stylelint, with npm scripts for each check
@@ -104,9 +104,9 @@ install `faraday-retry` gem" is expected and harmless.
 ## Key Configuration (_config.yml)
 
 - **Plugins:** `jemoji` (emoji support)
-- **nav_exclude:** Pages excluded from the menu bar (the old tags redirect, 404, index)
-- **Author info:** Name, image, email, social handles (github, linkedin, mastodon)
-- **Defaults:** Projects collection uses `page` layout
+- **Author info:** Name, email, social handles (github, linkedin, mastodon)
+
+The menu bar lists every page that has a `weight` in its front matter, in weight order.
 
 ## Adding Content
 
@@ -119,7 +119,7 @@ Create in `pages/` with front matter:
 layout: page
 title: Page Title
 permalink: /url-path/
-weight: 4 # navbar order
+weight: 4 # menu bar order; leave out to keep the page off the menu bar
 ---
 ```
 
@@ -161,7 +161,7 @@ GitHub Pages builds Jekyll sites using the `github-pages` gem version specified 
 
 - No CSS or JS frameworks; plain SCSS and vanilla JavaScript
 - Pixelify Sans, hosted in `assets/fonts/` (one variable woff2, Latin subset, SIL Open Font License in `assets/fonts/OFL.txt`)
-- Simple-Jekyll-Search 1.10.0 (jsDelivr) on the blog page
+- Prefer what Jekyll and the browser already provide (`site.tags`, `where_exp`, the Web Animations API, `Intl`)
 
 ## Trust These Instructions
 

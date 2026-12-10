@@ -6,7 +6,6 @@
     | strip_newlines
     | truncate: 160
   %}
-  {% assign image = page.image | default: site.author.image %}
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,8 +14,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="{{ description }}">
-  {%- if image %}
-    <meta property="og:image" content="{{ image }}">
+  {%- if page.image %}
+    <meta property="og:image" content="{{ page.image }}">
   {%- endif %}
 
   <title>{{ title }}</title>
