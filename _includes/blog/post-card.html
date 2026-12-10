@@ -3,7 +3,10 @@
 {%- else -%}
   {%- assign post_url = post.url | relative_url -%}
 {%- endif -%}
-<li>
+{%- capture post_tags -%}
+  {%- for tag in post.tags -%}{{ tag | slugify }} {% endfor -%}
+{%- endcapture -%}
+<li data-tags="{{ post_tags | strip }}">
   <a
     class="list-row"
     href="{{ post_url }}"

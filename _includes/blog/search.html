@@ -1,29 +1,42 @@
-<!-- Simple-Jekyll-Search https://github.com/christian-fei/Simple-Jekyll-Search -->
+{%- comment -%}
+  Search and tag filters for the blog list. Both filter the list below in place;
+  site.js wires them up and keeps the chosen tag in the address (?tag=…).
+  They start hidden so nothing shows that can't work without JavaScript.
+{%- endcomment -%}
+{%- assign tags = '' -%}
+{%- for post in site.posts -%}
+  {%- if post.tags.size > 0 -%}
+    {%- assign post_tags = post.tags | join: '|' | append: '|' -%}
+    {%- assign tags = tags | append: post_tags -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign tags = tags | split: '|' | uniq | sort -%}
 
-<div class="toolbar">
-  <label class="visually-hidden" for="search-input">Search posts</label>
-  <input
-    id="search-input"
-    class="field"
-    type="search"
-    placeholder="Search posts…"
-    autocomplete="off"
-  >
-  <a class="btn btn-small" href="{{ '/blog/tags' | relative_url }}">Tags</a>
+<div class="blog-filters" data-blog-filters hidden>
+  <div class="toolbar">
+    <label class="visually-hidden" for="search-input">Search posts</label>
+    <input
+      id="search-input"
+      class="field"
+      type="search"
+      placeholder="Search posts…"
+      autocomplete="off"
+      data-filter-search
+    >
+  </div>
+  {%- if tags.size > 0 %}
+    <div class="tag-filter" role="group" aria-label="Filter by tag">
+      <button type="button" class="tag" aria-pressed="true" data-filter-tag="">All</button>
+      {%- for tag in tags %}
+        <button
+          type="button"
+          class="tag"
+          aria-pressed="false"
+          data-filter-tag="{{ tag | slugify }}"
+        >
+          {{- tag -}}
+        </button>
+      {%- endfor %}
+    </div>
+  {%- endif %}
 </div>
-<ul class="list-view search-results" id="results-container" aria-live="polite"></ul>
-
-<script
-  src="https://cdn.jsdelivr.net/npm/simple-jekyll-search@1.10.0/dest/simple-jekyll-search.min.js"
-  integrity="sha384-UN+lyciv8Ta643YxZ9sY2tdTSmk3KE61Qq84ZIXG9NRTbD9+NFXy38m9h6Exxx3n"
-  crossorigin="anonymous"
-></script>
-<script>
-  SimpleJekyllSearch({
-    searchInput: document.getElementById('search-input'),
-    resultsContainer: document.getElementById('results-container'),
-    searchResultTemplate: '<li><a class="list-row" href="{url}"><span class="list-name">{title}</span><span class="list-date">{date}</span></a></li>',
-    noResultsText: '<li class="list-empty">No matching posts.</li>',
-    json: '{{ '/search.json' | relative_url }}'
-  });
-</script>

@@ -6,9 +6,6 @@ vendor/
 node_modules/
 package-lock.json
 
-# Liquid inside JSON, which no formatter parses
-pages/search.json
-
 # Binary font and its license text
 assets/fonts/
 

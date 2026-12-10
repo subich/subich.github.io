@@ -19,7 +19,7 @@ layout: page
     {%- for tag in page.tags %}
       <a
         class="tag no-underline"
-        href="{{ tag | slugify | prepend: '/blog/tags#' | relative_url }}"
+        href="{{ tag | slugify | prepend: '/blog/?tag=' | relative_url }}"
       >
         {{- tag -}}
       </a>

@@ -30,8 +30,8 @@ broken internal links and missing images and scripts. External
 links are skipped so the check doesn't fail when another site is down.
 
 - **Prettier** formats Liquid templates (via `@shopify/prettier-plugin-liquid`),
-  SCSS, JavaScript, YAML, JSON and Markdown. `pages/search.json` (Liquid inside
-  JSON), the fonts and the two Pygments syntax themes are left as they are.
+  SCSS, JavaScript, YAML, JSON and Markdown. The fonts and the two Pygments
+  syntax themes are left as they are.
 - **Stylelint** uses `stylelint-config-standard-scss`, with media queries kept
   in the `min-width`/`max-width` form that GitHub Pages' Sass compiler accepts.
 - **ESLint** uses the recommended rules, with the scripts treated as classic
