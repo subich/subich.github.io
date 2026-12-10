@@ -1,24 +1,6 @@
 ---
-layout: null
+layout: page
+title: Tags
 permalink: /blog/tags
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <!-- Tags used to have their own page. Links like /blog/tags#rust now open /blog/?tag=rust -->
-    <meta charset="utf-8">
-    <title>Tags · {{ site.title }}</title>
-    <meta name="robots" content="noindex">
-    <link rel="canonical" href="{{ '/blog/' | absolute_url }}">
-    <script>
-      (function () {
-        var blog = document.querySelector('link[rel="canonical"]').href;
-        var tag = decodeURIComponent(location.hash.slice(1));
-        location.replace(blog + (tag ? "?tag=" + encodeURIComponent(tag) : ""));
-      })();
-    </script>
-  </head>
-  <body>
-    <p>Tags are now on the <a href="{{ '/blog/' | relative_url }}">blog page</a>.</p>
-  </body>
-</html>
+<p>Tags are now on the <a href="{{ '/blog/' | relative_url }}" data-tags-redirect>blog page</a>.</p>
