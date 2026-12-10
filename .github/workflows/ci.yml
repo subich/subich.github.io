@@ -17,8 +17,8 @@ jobs:
     name: Format and lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -40,7 +40,7 @@ jobs:
       JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PAGES_REPO_NWO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       # Uses the Ruby version in .tool-versions and installs the Gemfile
       - uses: ruby/setup-ruby@v1
         with:
