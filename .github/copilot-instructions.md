@@ -154,8 +154,24 @@ Prettier (format check), ESLint (`assets/js`), Stylelint (`_sass`), then a Jekyl
 `github-pages` gem and html-proofer on `_site/` (external links skipped). See README.md for the local commands.
 Stylelint keeps media queries in `min-width`/`max-width` form, since GitHub Pages compiles SCSS with an old Sass.
 
+`.github/workflows/tag.yml` runs on every push to `main` and tags it with the next version
+(`.github/scripts/next-version.sh`), counting the conventional commits since the newest `v*` tag:
+a breaking change bumps major, `feat` bumps minor, and any other type bumps patch.
+Tags keep the repo's style: `v` prefix with trailing `.0` parts left off (`v2`, `v2.1`, `v2.0.1`).
+Commits that aren't conventional are skipped, so a merge with no conventional commit gets no tag.
+
 Site deploys automatically via GitHub Pages when pushed to the default branch.
 GitHub Pages builds Jekyll sites using the `github-pages` gem version specified in Gemfile.lock.
+
+## Commits and Pull Requests
+
+**Commit subjects and PR titles must follow [Conventional Commits](https://www.conventionalcommits.org/):**
+`type(optional scope): summary`, for example `feat(blog): filter posts by tag` or `fix: show "fi" as two letters`.
+
+- Types: `feat`, `fix`, `perf`, `refactor`, `style`, `docs`, `test`, `build`, `ci`, `chore`, `revert`
+- Mark a breaking change with `!` after the type (`feat!: drop old URLs`) or a `BREAKING CHANGE:` footer
+- PRs are squash-merged, so the **PR title becomes the commit subject on `main`** that the tagging workflow reads.
+  Give every PR a conventional title, and update it if the change's type shifts during review.
 
 ## Dependencies
 
