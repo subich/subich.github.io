@@ -36,9 +36,14 @@
       {%- else -%}
         {%- assign url = html_page.url | relative_url -%}
       {%- endif -%}
+      {%- comment -%} The page itself is "page"; a post or the tags page marks its section, Blog, as "true" {%- endcomment -%}
       {%- assign current = false -%}
-      {%- if page.url contains html_page.url -%}{%- assign current = true -%}{%- endif %}
-    <a class="menu-title{% if current %} is-current{% endif %}" href="{{ url }}"{% if current %} aria-current="page"{% endif %}{% if html_page.external_url and site.open_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ html_page.title }}</a>
+      {%- if page.url == html_page.url -%}
+        {%- assign current = "page" -%}
+      {%- elsif page.url contains html_page.url -%}
+        {%- assign current = "true" -%}
+      {%- endif %}
+    <a class="menu-title{% if current %} is-current{% endif %}" href="{{ url }}"{% if current %} aria-current="{{ current }}"{% endif %}{% if html_page.external_url and site.open_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ html_page.title }}</a>
     {%- endfor %}
 
     <span class="menubar-spacer"></span>

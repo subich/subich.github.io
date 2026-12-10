@@ -56,8 +56,12 @@
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a[href]");
     if (!link || link.target === "_blank" || event.defaultPrevented) return;
+    // A click that opens a new tab doesn't load a page here
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin) return;
+    // A jump within this page (the skip link, a tag anchor) loads nothing either
+    if (url.pathname === location.pathname && url.hash) return;
     try {
       sessionStorage.setItem(ZOOM_KEY, JSON.stringify(rectOf(link)));
     } catch (e) { /* storage may be off */ }
@@ -144,10 +148,17 @@
           finish();
           return;
         }
-        win.animate(
+        // Hold the last frame until the window is hidden, so it doesn't flash back
+        const leave = win.animate(
           [{ transform: "none" }, { transform: "scale(1.012)", offset: 0.4 }, { transform: "scale(.97)", opacity: 0 }],
-          { duration: 220, easing: "cubic-bezier(.55, 0, .85, .35)" }
-        ).finished.then(finish, finish);
+          { duration: 220, easing: "cubic-bezier(.55, 0, .85, .35)", fill: "forwards" }
+        );
+        const done = () => {
+          const zoom = finish();
+          leave.cancel();
+          return zoom;
+        };
+        leave.finished.then(done, done);
       });
       reopen.addEventListener("click", () => {
         const from = rectOf(reopen);
