@@ -131,16 +131,20 @@
         }, 300);
       }
     };
-    shade.addEventListener("click", toggleShade);
-    titlebar.addEventListener("dblclick", (e) => {
-      if (!e.target.closest(".window-box")) toggleShade();
-    });
+    if (shade) shade.addEventListener("click", toggleShade);
+    if (titlebar) {
+      titlebar.addEventListener("dblclick", (e) => {
+        if (shade && !e.target.closest(".window-box")) toggleShade();
+      });
+    }
 
     // Close box: the window swells a touch (anticipation), then zooms down
     // into a desktop icon. Clicking the icon zooms it back open.
     const close = win.querySelector("[data-close-window]");
     const reopen = document.querySelector("[data-reopen]");
     const banksy = initBanksy();
+    // A layout without a close box or desktop icon simply can't close its window
+    if (!close || !reopen) return;
     close.addEventListener("click", () => {
       const from = rectOf(win);
       const finish = () => {

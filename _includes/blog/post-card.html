@@ -1,8 +1,19 @@
+{%- if post.external_url -%}
+  {%- assign post_url = post.external_url -%}
+{%- else -%}
+  {%- assign post_url = post.url | relative_url -%}
+{%- endif -%}
 {%- capture post_tags -%}
   {%- for tag in post.tags -%}{{ tag | slugify }} {% endfor -%}
 {%- endcapture -%}
 <li data-tags="{{ post_tags | strip }}">
-  <a class="list-row" href="{{ post.url | relative_url }}">
+  <a
+    class="list-row"
+    href="{{ post_url }}"
+    {% if post.external_url and site.open_new_tab %}
+      target="_blank" rel="noopener"
+    {% endif %}
+  >
     <span class="list-name">
       {{ post.title }}
       <span class="list-description">

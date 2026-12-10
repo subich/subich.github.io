@@ -107,6 +107,8 @@ install `faraday-retry` gem" is expected and harmless.
 - **Author info:** Name, email, social handles (github, linkedin, mastodon)
 
 The menu bar lists every page that has a `weight` in its front matter, in weight order.
+A post or menu page with `external_url` links there instead (in a new tab when `open_new_tab` is true).
+Pages without an `image` share `author.image` as their preview picture, when it is set.
 
 ## Adding Content
 

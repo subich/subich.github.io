@@ -19,6 +19,11 @@
     </a>
 
     {%- for nav_page in nav_pages -%}
+      {%- if nav_page.external_url -%}
+        {%- assign url = nav_page.external_url -%}
+      {%- else -%}
+        {%- assign url = nav_page.url | relative_url -%}
+      {%- endif -%}
       {%- comment -%} The page itself is "page"; a post marks its section, Blog, as "true" {%- endcomment -%}
       {%- assign current = false -%}
       {%- if page.url == nav_page.url -%}
@@ -28,9 +33,12 @@
       {%- endif %}
       <a
         class="menu-title{% if current %} is-current{% endif %}"
-        href="{{ nav_page.url | relative_url }}"
+        href="{{ url }}"
         {% if current %}
           aria-current="{{ current }}"
+        {% endif -%}
+        {% if nav_page.external_url and site.open_new_tab %}
+          target="_blank" rel="noopener"
         {% endif %}
       >
         {{- nav_page.title -}}

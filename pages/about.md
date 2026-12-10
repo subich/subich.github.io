@@ -24,7 +24,7 @@ trust with my leaders, creating a path to architect solutions that
 increase efficiency and explore new opportunities.
 
 <div class="panels">
-{% include about/skills.html %}
+{% include about/skills.html source=site.data.skills %}
 </div>
 
 ## Experience
