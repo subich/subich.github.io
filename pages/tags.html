@@ -17,9 +17,6 @@ permalink: /blog/tags
         location.replace(blog + (tag ? "?tag=" + encodeURIComponent(tag) : ""));
       })();
     </script>
-    <noscript>
-      <meta http-equiv="refresh" content="0; url={{ '/blog/' | relative_url }}">
-    </noscript>
   </head>
   <body>
     <p>Tags are now on the <a href="{{ '/blog/' | relative_url }}">blog page</a>.</p>
