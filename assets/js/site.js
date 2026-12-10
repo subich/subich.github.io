@@ -143,6 +143,7 @@
     // into a desktop icon. Clicking the icon zooms it back open.
     const close = win.querySelector("[data-close-window]");
     const reopen = document.querySelector("[data-reopen]");
+    const banksy = initBanksy();
     if (close && reopen) {
       close.addEventListener("click", () => {
         const from = rectOf(win);
@@ -150,7 +151,9 @@
           win.classList.add("is-closed");
           reopen.hidden = false;
           reopen.focus();
-          return zoomRects(from, rectOf(reopen), { duration: 260, stagger: 26 });
+          return zoomRects(from, rectOf(reopen), { duration: 260, stagger: 26 }).then(
+            banksy.arrive,
+          );
         };
         if (reduceMotion() || !win.animate) {
           finish();
@@ -175,9 +178,45 @@
       reopen.addEventListener("click", () => {
         const from = rectOf(reopen);
         reopen.hidden = true;
+        banksy.leave();
         openWindow(win, from).then(() => close.focus());
       });
     }
+  }
+
+  // -------------------------------------------------------------------------
+  // Easter egg: closing the window lets Banksy, an American Eskimo dog, out
+  // onto the desktop. He hops in, wags and blinks, and hops when petted.
+  // -------------------------------------------------------------------------
+  function initBanksy() {
+    const dog = document.querySelector("[data-banksy]");
+    if (!dog) return { arrive() {}, leave() {} };
+
+    // Restart a one-shot animation class, even if it's already on
+    const timers = {};
+    const play = (name, ms) => {
+      dog.classList.remove(name);
+      void dog.offsetWidth;
+      dog.classList.add(name);
+      clearTimeout(timers[name]);
+      timers[name] = setTimeout(() => dog.classList.remove(name), ms);
+    };
+
+    dog.addEventListener("click", () => {
+      play("is-hopping", 600);
+      play("is-happy", 900);
+    });
+
+    return {
+      arrive() {
+        dog.hidden = false;
+        play("is-arriving", 700);
+      },
+      leave() {
+        dog.hidden = true;
+        dog.classList.remove("is-arriving", "is-hopping", "is-happy");
+      },
+    };
   }
 
   // -------------------------------------------------------------------------
