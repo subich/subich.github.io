@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
 // Banksy, an American Eskimo dog, sits on the desktop while the window is
-// closed. He's drawn on a 34 by 30 pixel grid and always stays white, in
+// closed. He's drawn on a 34 by 31 pixel grid and always stays white, in
 // either theme, like the real one.
 //
 // Motion, by principle of animation:
@@ -37,7 +37,7 @@
 .banksy-art {
   display: block;
   width: 68px;
-  height: 60px;
+  height: 62px;
   overflow: visible;
   shape-rendering: crispEdges;
   transform-origin: 50% 100%;
@@ -57,7 +57,7 @@
 
 .banksy-tail {
   transform-box: view-box;
-  transform-origin: 23.5px 21.5px;
+  transform-origin: 24.5px 22.5px;
 }
 
 .banksy-heart {
