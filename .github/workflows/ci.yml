@@ -32,7 +32,8 @@ jobs:
 
   test:
     name: Build and test
-    runs-on: ubuntu-latest
+    # setup-ruby has no prebuilt Ruby 3.4.4 (from .tool-versions) for ubuntu-latest (26.04) yet
+    runs-on: ubuntu-24.04
     env:
       JEKYLL_ENV: production
       # Lets jekyll-github-metadata (part of github-pages) read the repo without warnings
