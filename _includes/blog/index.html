@@ -4,13 +4,16 @@
     <span>Date</span>
   </div>
   {%- if site.posts.size > 0 %}
-  <ul class="list-view">
-    {%- for post in site.posts %}
-    {% include blog/post-card.html %}
-    {%- endfor %}
-  </ul>
+    <ul class="list-view">
+      {%- for post in site.posts %}
+        {% include blog/post-card.html %}
+      {%- endfor %}
+    </ul>
   {%- else %}
-  <p class="list-empty">This folder is empty for now. Posts are on the way.</p>
+    <p class="list-empty">This folder is empty for now. Posts are on the way.</p>
   {%- endif %}
-  <p class="list-view-status">{{ site.posts.size }} {% if site.posts.size == 1 %}item{% else %}items{% endif %}</p>
+  <p class="list-view-status">
+    {{ site.posts.size }}
+    {% if site.posts.size == 1 %}item{% else %}items{% endif %}
+  </p>
 </div>

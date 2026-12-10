@@ -1,10 +1,10 @@
 {% for category in include.source %}
-<section class="panel">
-  <h2 class="panel-title">{{ category.section_name }}</h2>
-  <ul class="panel-list">
-    {%- for entry in category.entries %}
-    <li>{{ entry.name }}</li>
-    {%- endfor %}
-  </ul>
-</section>
+  <section class="panel">
+    <h2 class="panel-title">{{ category.section_name }}</h2>
+    <ul class="panel-list">
+      {%- for entry in category.entries %}
+        <li>{{ entry.name }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
 {% endfor %}

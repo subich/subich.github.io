@@ -4,17 +4,25 @@
   {%- assign post_url = post.url | relative_url -%}
 {%- endif -%}
 <li>
-  <a class="list-row" href="{{ post_url }}"{% if post.external_url and site.open_new_tab %} target="_blank" rel="noopener"{% endif %}>
+  <a
+    class="list-row"
+    href="{{ post_url }}"
+    {% if post.external_url and site.open_new_tab %}
+      target="_blank" rel="noopener"
+    {% endif %}
+  >
     <span class="list-name">
       {{ post.title }}
       <span class="list-description">
         {%- if post.description -%}
-        {{ post.description }}
+          {{ post.description }}
         {%- else -%}
-        {{ post.content | strip_html | truncatewords: 20 }}
+          {{ post.content | strip_html | truncatewords: 20 }}
         {%- endif -%}
       </span>
     </span>
-    <time class="list-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+    <time class="list-date" datetime="{{ post.date | date_to_xmlschema }}">
+      {{- post.date | date: '%b %-d, %Y' -}}
+    </time>
   </a>
 </li>

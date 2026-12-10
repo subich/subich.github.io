@@ -5,9 +5,12 @@
     radial-gradient(var(--desk-dot) 0.75px, transparent 0.9px),
     radial-gradient(var(--desk-dot) 0.75px, transparent 0.9px);
   background-size: 6px 6px;
-  background-position: 0 0, 3px 3px;
+  background-position:
+    0 0,
+    3px 3px;
   display: flex;
   flex-direction: column;
+
   // The desktop is exactly one screen tall; pages scroll inside their window
   height: 100vh;
   height: 100dvh;
@@ -108,7 +111,7 @@
 
   // Squash and stretch: the icon squashes on press and springs back on release
   &:active .pixel-icon {
-    transform: scale(1.14, .82);
+    transform: scale(1.14, 0.82);
     transition-duration: var(--t-fast);
     transition-timing-function: var(--ease-out);
   }
@@ -130,7 +133,9 @@
   padding: 1px 3px;
   background: var(--paper);
   color: var(--ink);
-  transition: background-color var(--t-fast) linear, color var(--t-fast) linear;
+  transition:
+    background-color var(--t-fast) linear,
+    color var(--t-fast) linear;
 
   .desktop-icon:hover &,
   .desktop-icon:active & {

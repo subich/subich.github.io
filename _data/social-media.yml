@@ -2,26 +2,26 @@
 # `glyph` is the id of a pixel icon in _includes/icons.svg (without the `icon-` prefix).
 
 email:
-  url   : "mailto:"
-  label : Email
-  glyph : mail
+  url: "mailto:"
+  label: Email
+  glyph: mail
 
 github:
-  url   : https://www.github.com/
-  label : GitHub
-  glyph : terminal
+  url: https://www.github.com/
+  label: GitHub
+  glyph: terminal
 
 instagram:
-  url   : https://www.instagram.com/
-  label : Instagram
-  glyph : bubble
+  url: https://www.instagram.com/
+  label: Instagram
+  glyph: bubble
 
 linkedin:
-  url   : https://www.linkedin.com/in/
-  label : LinkedIn
-  glyph : briefcase
+  url: https://www.linkedin.com/in/
+  label: LinkedIn
+  glyph: briefcase
 
 mastodon:
-  url   : https://mastodon.social/@
-  label : Mastodon
-  glyph : bubble
+  url: https://mastodon.social/@
+  label: Mastodon
+  glyph: bubble

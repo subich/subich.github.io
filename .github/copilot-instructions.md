@@ -50,7 +50,9 @@ mise exec -- bundle exec jekyll build
 
 1. **Build must succeed** - Run `mise exec -- bundle exec jekyll build` and verify exit code 0
 2. **Check for Liquid errors** - Build output shows errors if templates have syntax issues
-3. **Verify _site/ output** - Key pages should exist: `_site/index.html`, `_site/about/index.html`, `_site/blog/index.html`
+3. **Verify `_site/` output** - Key pages should exist: `_site/index.html`, `_site/about/index.html`, `_site/blog/index.html`
+4. **Format and lint** - Run `npm install` once, then `npm run format` and `npm run lint` before committing
+5. **Test the built site** - `mise exec -- npm test` builds `_site/` and runs html-proofer on it
 
 **Note:** The warning "To use retry middleware with Faraday v2.0+,
 install `faraday-retry` gem" is expected and harmless.
@@ -93,7 +95,8 @@ install `faraday-retry` gem" is expected and harmless.
 │   ├── about.md         # About page (permalink: /about/)
 │   ├── blog.html        # Blog listing
 │   └── 404.html
-├── Gemfile              # Ruby dependencies (github-pages gem)
+├── Gemfile              # Ruby dependencies (github-pages gem, html-proofer for tests)
+├── package.json         # Prettier, ESLint and Stylelint, with npm scripts for each check
 ├── .tool-versions       # mise/asdf Ruby version (3.4.4)
 └── CNAME                # Custom domain (subich.dev)
 ```
@@ -116,7 +119,7 @@ Create in `pages/` with front matter:
 layout: page
 title: Page Title
 permalink: /url-path/
-weight: 4  # navbar order
+weight: 4 # navbar order
 ---
 ```
 
@@ -146,7 +149,11 @@ Pixel icons in `_includes/icons.svg` use `currentColor` for ink and `--icon-pape
 
 ## CI/CD
 
-No GitHub Actions workflows.
+`.github/workflows/ci.yml` runs on every pull request and push to `main`:
+Prettier (format check), ESLint (`assets/js`), Stylelint (`_sass`), then a Jekyll build with the
+`github-pages` gem and html-proofer on `_site/` (external links skipped). See README.md for the local commands.
+Stylelint keeps media queries in `min-width`/`max-width` form, since GitHub Pages compiles SCSS with an old Sass.
+
 Site deploys automatically via GitHub Pages when pushed to the default branch.
 GitHub Pages builds Jekyll sites using the `github-pages` gem version specified in Gemfile.lock.
 

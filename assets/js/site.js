@@ -39,9 +39,12 @@
           Object.assign({ opacity: 1, offset: 0.85 }, box(to)),
           Object.assign({ opacity: 0 }, box(to)),
         ],
-        { duration, delay: i * stagger, easing: "cubic-bezier(.65, 0, .35, 1)", fill: "both" }
+        { duration, delay: i * stagger, easing: "cubic-bezier(.65, 0, .35, 1)", fill: "both" },
       );
-      anim.finished.then(() => rect.remove(), () => rect.remove());
+      anim.finished.then(
+        () => rect.remove(),
+        () => rect.remove(),
+      );
       animations.push(anim.finished.catch(() => {}));
     }
     return Promise.all(animations);
@@ -57,14 +60,17 @@
     const link = event.target.closest("a[href]");
     if (!link || link.target === "_blank" || event.defaultPrevented) return;
     // A click that opens a new tab doesn't load a page here
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin) return;
     // A jump within this page (the skip link, a tag anchor) loads nothing either
     if (url.pathname === location.pathname && url.hash) return;
     try {
       sessionStorage.setItem(ZOOM_KEY, JSON.stringify(rectOf(link)));
-    } catch (e) { /* storage may be off */ }
+    } catch {
+      /* storage may be off */
+    }
   });
 
   // -------------------------------------------------------------------------
@@ -104,7 +110,9 @@
       try {
         from = JSON.parse(sessionStorage.getItem(ZOOM_KEY) || "null");
         sessionStorage.removeItem(ZOOM_KEY);
-      } catch (e) { /* ignore */ }
+      } catch {
+        /* ignore */
+      }
       openWindow(win, from);
     }
 
@@ -150,8 +158,12 @@
         }
         // Hold the last frame until the window is hidden, so it doesn't flash back
         const leave = win.animate(
-          [{ transform: "none" }, { transform: "scale(1.012)", offset: 0.4 }, { transform: "scale(.97)", opacity: 0 }],
-          { duration: 220, easing: "cubic-bezier(.55, 0, .85, .35)", fill: "forwards" }
+          [
+            { transform: "none" },
+            { transform: "scale(1.012)", offset: 0.4 },
+            { transform: "scale(.97)", opacity: 0 },
+          ],
+          { duration: 220, easing: "cubic-bezier(.55, 0, .85, .35)", fill: "forwards" },
         );
         const done = () => {
           const zoom = finish();
@@ -176,8 +188,10 @@
     if (!clock) return;
     const render = () => {
       const now = new Date();
-      const parts = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" })
-        .formatToParts(now);
+      const parts = new Intl.DateTimeFormat(undefined, {
+        hour: "numeric",
+        minute: "2-digit",
+      }).formatToParts(now);
       clock.textContent = "";
       parts.forEach((part) => {
         if (part.type === "literal" && part.value.trim() === ":") {
@@ -192,7 +206,13 @@
       clock.setAttribute("datetime", now.toISOString());
     };
     render();
-    setTimeout(() => { render(); setInterval(render, 60000); }, (60 - new Date().getSeconds()) * 1000);
+    setTimeout(
+      () => {
+        render();
+        setInterval(render, 60000);
+      },
+      (60 - new Date().getSeconds()) * 1000,
+    );
   }
 
   // -------------------------------------------------------------------------
@@ -225,7 +245,17 @@
         const ctx = canvas.getContext("2d", { willReadFrequently: true });
         // Cover-crop to a square
         const s = Math.min(img.naturalWidth, img.naturalHeight);
-        ctx.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, size, size);
+        ctx.drawImage(
+          img,
+          (img.naturalWidth - s) / 2,
+          (img.naturalHeight - s) / 2,
+          s,
+          s,
+          0,
+          0,
+          size,
+          size,
+        );
         const data = ctx.getImageData(0, 0, size, size);
         const px = data.data;
         const lum = new Float32Array(size * size);
@@ -233,7 +263,14 @@
           const l = 0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2];
           lum[i] = Math.min(255, Math.max(0, (l - 128) * 1.15 + 136)); // a little contrast
         }
-        const spread = [[1, 0], [2, 0], [-1, 1], [0, 1], [1, 1], [0, 2]];
+        const spread = [
+          [1, 0],
+          [2, 0],
+          [-1, 1],
+          [0, 1],
+          [1, 1],
+          [0, 2],
+        ];
         const ink = cssColor("--ink");
         const paper = cssColor("--paper");
         for (let y = 0; y < size; y++) {
@@ -242,11 +279,15 @@
             const value = lum[i] < 128 ? 0 : 255;
             const err = (lum[i] - value) / 8; // Atkinson spreads 6/8 of the error
             spread.forEach(([dx, dy]) => {
-              const nx = x + dx, ny = y + dy;
+              const nx = x + dx,
+                ny = y + dy;
               if (nx >= 0 && nx < size && ny < size) lum[ny * size + nx] += err;
             });
             const c = value === 0 ? ink : paper;
-            px[i * 4] = c[0]; px[i * 4 + 1] = c[1]; px[i * 4 + 2] = c[2]; px[i * 4 + 3] = 255;
+            px[i * 4] = c[0];
+            px[i * 4 + 1] = c[1];
+            px[i * 4 + 2] = c[2];
+            px[i * 4 + 3] = 255;
           }
         }
         ctx.putImageData(data, 0, 0);
@@ -256,7 +297,7 @@
           figure.classList.add("is-scanning");
           setTimeout(() => figure.classList.remove("is-scanning"), 1200);
         }
-      } catch (e) {
+      } catch {
         // Canvas was blocked (for example by CORS); the grayscale photo stays.
         if (canvas && canvas.parentNode) canvas.remove();
         figure.classList.remove("is-dithered");
