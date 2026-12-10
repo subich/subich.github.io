@@ -43,7 +43,7 @@
       {%- else -%}
         {%- assign url = html_page.url | relative_url -%}
       {%- endif -%}
-      {%- comment -%} The page itself is "page"; a post or the tags page marks its section, Blog, as "true" {%- endcomment -%}
+      {%- comment -%} The page itself is "page"; a post marks its section, Blog, as "true" {%- endcomment -%}
       {%- assign current = false -%}
       {%- if page.url == html_page.url -%}
         {%- assign current = 'page' -%}

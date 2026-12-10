@@ -1,6 +1,28 @@
 ---
-layout: page
-title: Tags
+layout: null
 permalink: /blog/tags
 ---
-{% include blog/tags.html %}
+{%- comment -%}
+  Tags used to have a page of their own. They now filter the blog list, so old
+  links such as /blog/tags#rust land on /blog/?tag=rust instead.
+{%- endcomment -%}
+{%- assign blog_url = '/blog/' | relative_url -%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Tags · {{ site.title }}</title>
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="{{ blog_url | absolute_url }}">
+    <script>
+      (function () {
+        var tag = decodeURIComponent(location.hash.slice(1));
+        location.replace('{{ blog_url }}' + (tag ? '?tag=' + encodeURIComponent(tag) : ''));
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url={{ blog_url }}"></noscript>
+  </head>
+  <body>
+    <p>Tags are now on the <a href="{{ blog_url }}">blog page</a>.</p>
+  </body>
+</html>

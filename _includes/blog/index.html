@@ -4,15 +4,16 @@
     <span>Date</span>
   </div>
   {%- if site.posts.size > 0 %}
-    <ul class="list-view">
+    <ul class="list-view" data-post-list>
       {%- for post in site.posts %}
         {% include blog/post-card.html %}
       {%- endfor %}
     </ul>
+    <p class="list-empty" data-filter-empty hidden>No posts match.</p>
   {%- else %}
     <p class="list-empty">This folder is empty for now. Posts are on the way.</p>
   {%- endif %}
-  <p class="list-view-status">
+  <p class="list-view-status" aria-live="polite" data-filter-status>
     {{ site.posts.size }}
     {% if site.posts.size == 1 %}item{% else %}items{% endif %}
   </p>

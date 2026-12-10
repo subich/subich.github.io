@@ -324,11 +324,83 @@
     note.addEventListener("animationend", () => note.classList.remove("is-swinging"));
   }
 
+  // -------------------------------------------------------------------------
+  // Blog filters: search and tags narrow the list in place. The chosen tag
+  // lives in the address (?tag=…) so a filtered list can be shared.
+  // -------------------------------------------------------------------------
+  function initBlogFilters() {
+    const filters = document.querySelector("[data-blog-filters]");
+    const list = document.querySelector("[data-post-list]");
+    if (!filters || !list) return;
+
+    const search = filters.querySelector("[data-filter-search]");
+    const chips = Array.from(filters.querySelectorAll("[data-filter-tag]"));
+    const empty = document.querySelector("[data-filter-empty]");
+    const status = document.querySelector("[data-filter-status]");
+    const rows = Array.from(list.children).map((li) => {
+      const tags = (li.dataset.tags || "").split(" ").filter(Boolean);
+      const text = (li.textContent + " " + tags.join(" ").replace(/-/g, " ")).toLowerCase();
+      return { li, tags, text };
+    });
+    const known = new Set(chips.map((chip) => chip.dataset.filterTag));
+    let tag = "";
+
+    function apply({ animate = true } = {}) {
+      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      rows.forEach(({ li, tags, text }) => {
+        const match = (!tag || tags.includes(tag)) && words.every((w) => text.includes(w));
+        if (match) shown++;
+        if (match && li.hidden && animate && !reduceMotion()) {
+          li.classList.remove("is-entering");
+          void li.offsetWidth;
+          li.classList.add("is-entering");
+        }
+        li.hidden = !match;
+      });
+      chips.forEach((chip) => {
+        chip.setAttribute("aria-pressed", String(chip.dataset.filterTag === tag));
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (status) {
+        const total = rows.length;
+        const items = (n) => n + (n === 1 ? " item" : " items");
+        status.textContent = shown === total ? items(total) : shown + " of " + items(total);
+      }
+    }
+
+    function setTag(next) {
+      tag = known.has(next) ? next : "";
+      const url = new URL(window.location.href);
+      if (tag) url.searchParams.set("tag", tag);
+      else url.searchParams.delete("tag");
+      history.replaceState(history.state, "", url);
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const next = chip.dataset.filterTag;
+        setTag(next === tag ? "" : next);
+        apply();
+      });
+    });
+    search.addEventListener("input", () => apply());
+    list.addEventListener("animationend", (event) => {
+      event.target.classList.remove("is-entering");
+    });
+
+    const fromUrl = new URLSearchParams(window.location.search).get("tag") || "";
+    tag = known.has(fromUrl) ? fromUrl : "";
+    filters.hidden = false;
+    apply({ animate: false });
+  }
+
   function init() {
     initWindow();
     initClock();
     initPortrait();
     initNote();
+    initBlogFilters();
   }
 
   if (document.readyState === "loading") {

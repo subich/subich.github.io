@@ -104,7 +104,7 @@ install `faraday-retry` gem" is expected and harmless.
 ## Key Configuration (_config.yml)
 
 - **Plugins:** `jemoji` (emoji support)
-- **nav_exclude:** Pages excluded from the menu bar (tags, 404, index, search.json)
+- **nav_exclude:** Pages excluded from the menu bar (the old tags redirect, 404, index)
 - **Author info:** Name, image, email, social handles (github, linkedin, mastodon)
 - **Defaults:** Projects collection uses `page` layout
 
