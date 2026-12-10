@@ -28,7 +28,12 @@
     <div class="tag-filter" role="group" aria-label="Filter by tag">
       <button type="button" class="tag" aria-pressed="true" data-filter-tag="">All</button>
       {%- for tag in tags %}
-        <button type="button" class="tag" aria-pressed="false" data-filter-tag="{{ tag | slugify }}">
+        <button
+          type="button"
+          class="tag"
+          aria-pressed="false"
+          data-filter-tag="{{ tag | slugify }}"
+        >
           {{- tag -}}
         </button>
       {%- endfor %}
