@@ -1,8 +1,4 @@
 .markdown-body {
-  h1 {
-    font-size: 2rem;
-  }
-
   hr {
     height: 0;
     margin: 2em 0;
@@ -24,18 +20,13 @@
     vertical-align: -0.15em;
   }
 
-  .video {
-    position: relative;
-    padding-bottom: 56.25%;
-    margin-bottom: 1rem;
+  .video iframe {
+    display: block;
     width: 100%;
-
-    iframe {
-      position: absolute;
-      height: 100%;
-      width: 100%;
-      border: 1px solid var(--ink);
-    }
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 1rem;
+    border: 1px solid var(--ink);
   }
 
   // Links: an accent underline that grows on hover (ease out)

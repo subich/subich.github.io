@@ -1,22 +1,16 @@
 title: Stefan Subich
-tagline: >-
-  "I can figure it out."
+tagline: I can figure it out.
 description: >-
   Software Engineer and technology enthusiast.
 baseurl: ""
 repository: subich/subich.github.io
-open_new_tab: false # Opens external URLs in new tab (works for posts, projects and navbar only)
+open_new_tab: false # Opens external URLs (external_url) in a new tab, for posts and menu bar pages
 
 plugins:
   - jemoji
 
 sass:
   style: compressed
-
-nav_exclude: # The following paths are excluded from navbar
-  - pages/tags.html
-  - pages/404.html
-  - pages/index.html
 
 author:
   name: Stefan Subich
@@ -27,14 +21,6 @@ author:
 
 ### Posts ###
 permalink: /blog/:title
-
-### Defaults for collections ###
-defaults:
-  - scope:
-      path: ""
-      type: "projects"
-    values:
-      layout: "page"
 
 exclude: # Replaces Jekyll's default list, so it repeats the parts of it this repo needs
   - "*.log"

@@ -9,16 +9,24 @@
   "use strict";
 
   const root = document.documentElement;
-  const reduceMotion = () =>
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+  const reduceMotion = () => motionQuery.matches;
   const ZOOM_KEY = "zoom-from";
+  const rectOf = (el) => el.getBoundingClientRect();
+
+  // Restart a one-shot CSS animation class, even if it's already on
+  function replay(el, className) {
+    el.classList.remove(className);
+    void el.offsetWidth;
+    el.classList.add(className);
+  }
 
   // -------------------------------------------------------------------------
   // Zoom rectangles: outlines that travel between two boxes.
   // Pose to pose: we key the start and end boxes and let easing fill in.
   // -------------------------------------------------------------------------
   function zoomRects(from, to, { count = 6, duration = 300, stagger = 32 } = {}) {
-    if (reduceMotion() || !from || !to || !Element.prototype.animate) {
+    if (reduceMotion() || !from || !to) {
       return Promise.resolve();
     }
     const box = (r) => ({
@@ -27,32 +35,23 @@
       width: Math.max(r.width, 2) + "px",
       height: Math.max(r.height, 2) + "px",
     });
-    const animations = [];
-    for (let i = 0; i < count; i++) {
+    const rects = Array.from({ length: count }, (_, i) => {
       const rect = document.createElement("div");
       rect.className = "zoom-rect";
       Object.assign(rect.style, box(from));
       document.body.appendChild(rect);
       const anim = rect.animate(
         [
-          Object.assign({ opacity: 1 }, box(from)),
-          Object.assign({ opacity: 1, offset: 0.85 }, box(to)),
-          Object.assign({ opacity: 0 }, box(to)),
+          { ...box(from), opacity: 1 },
+          { ...box(to), opacity: 1, offset: 0.85 },
+          { ...box(to), opacity: 0 },
         ],
         { duration, delay: i * stagger, easing: "cubic-bezier(.65, 0, .35, 1)", fill: "both" },
       );
-      anim.finished.then(
-        () => rect.remove(),
-        () => rect.remove(),
-      );
-      animations.push(anim.finished.catch(() => {}));
-    }
-    return Promise.all(animations);
-  }
-
-  function rectOf(el) {
-    const r = el.getBoundingClientRect();
-    return { left: r.left, top: r.top, width: r.width, height: r.height };
+      const remove = () => rect.remove();
+      return anim.finished.then(remove, remove);
+    });
+    return Promise.all(rects);
   }
 
   // Remember where a click came from, so the next page can zoom out of it
@@ -135,7 +134,7 @@
     if (shade) shade.addEventListener("click", toggleShade);
     if (titlebar) {
       titlebar.addEventListener("dblclick", (e) => {
-        if (!e.target.closest(".window-box")) toggleShade();
+        if (shade && !e.target.closest(".window-box")) toggleShade();
       });
     }
 
@@ -144,44 +143,41 @@
     const close = win.querySelector("[data-close-window]");
     const reopen = document.querySelector("[data-reopen]");
     const banksy = initBanksy();
-    if (close && reopen) {
-      close.addEventListener("click", () => {
-        const from = rectOf(win);
-        const finish = () => {
-          win.classList.add("is-closed");
-          reopen.hidden = false;
-          reopen.focus();
-          return zoomRects(from, rectOf(reopen), { duration: 260, stagger: 26 }).then(
-            banksy.arrive,
-          );
-        };
-        if (reduceMotion() || !win.animate) {
-          finish();
-          return;
-        }
-        // Hold the last frame until the window is hidden, so it doesn't flash back
-        const leave = win.animate(
-          [
-            { transform: "none" },
-            { transform: "scale(1.012)", offset: 0.4 },
-            { transform: "scale(.97)", opacity: 0 },
-          ],
-          { duration: 220, easing: "cubic-bezier(.55, 0, .85, .35)", fill: "forwards" },
-        );
-        const done = () => {
-          const zoom = finish();
-          leave.cancel();
-          return zoom;
-        };
-        leave.finished.then(done, done);
-      });
-      reopen.addEventListener("click", () => {
-        const from = rectOf(reopen);
-        reopen.hidden = true;
-        banksy.leave();
-        openWindow(win, from).then(() => close.focus());
-      });
-    }
+    // A layout without a close box or desktop icon simply can't close its window
+    if (!close || !reopen) return;
+    close.addEventListener("click", () => {
+      const from = rectOf(win);
+      const finish = () => {
+        win.classList.add("is-closed");
+        reopen.hidden = false;
+        reopen.focus();
+        return zoomRects(from, rectOf(reopen), { duration: 260, stagger: 26 }).then(banksy.arrive);
+      };
+      if (reduceMotion()) {
+        finish();
+        return;
+      }
+      // Hold the last frame until the window is hidden, so it doesn't flash back
+      const leave = win.animate(
+        [
+          { transform: "none" },
+          { transform: "scale(1.012)", offset: 0.4 },
+          { transform: "scale(.97)", opacity: 0 },
+        ],
+        { duration: 220, easing: "cubic-bezier(.55, 0, .85, .35)", fill: "forwards" },
+      );
+      const done = () => {
+        finish();
+        leave.cancel();
+      };
+      leave.finished.then(done, done);
+    });
+    reopen.addEventListener("click", () => {
+      const from = rectOf(reopen);
+      reopen.hidden = true;
+      banksy.leave();
+      openWindow(win, from).then(() => close.focus());
+    });
   }
 
   // -------------------------------------------------------------------------
@@ -192,12 +188,9 @@
     const dog = document.querySelector("[data-banksy]");
     if (!dog) return { arrive() {}, leave() {} };
 
-    // Restart a one-shot animation class, even if it's already on
     const timers = {};
     const play = (name, ms) => {
-      dog.classList.remove(name);
-      void dog.offsetWidth;
-      dog.classList.add(name);
+      replay(dog, name);
       clearTimeout(timers[name]);
       timers[name] = setTimeout(() => dog.classList.remove(name), ms);
     };
@@ -225,23 +218,13 @@
   function initClock() {
     const clock = document.querySelector("[data-clock]");
     if (!clock) return;
+    const format = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+    const colon = () =>
+      Object.assign(document.createElement("span"), { className: "colon", textContent: ":" });
     const render = () => {
       const now = new Date();
-      const parts = new Intl.DateTimeFormat(undefined, {
-        hour: "numeric",
-        minute: "2-digit",
-      }).formatToParts(now);
-      clock.textContent = "";
-      parts.forEach((part) => {
-        if (part.type === "literal" && part.value.trim() === ":") {
-          const colon = document.createElement("span");
-          colon.className = "colon";
-          colon.textContent = ":";
-          clock.appendChild(colon);
-        } else {
-          clock.appendChild(document.createTextNode(part.value));
-        }
-      });
+      const parts = format.formatToParts(now);
+      clock.replaceChildren(...parts.map(({ value }) => (value.trim() === ":" ? colon() : value)));
       clock.setAttribute("datetime", now.toISOString());
     };
     render();
@@ -355,10 +338,7 @@
     const note = document.querySelector("[data-note]");
     if (!note) return;
     note.addEventListener("click", () => {
-      if (reduceMotion()) return;
-      note.classList.remove("is-swinging");
-      void note.offsetWidth;
-      note.classList.add("is-swinging");
+      if (!reduceMotion()) replay(note, "is-swinging");
     });
     note.addEventListener("animationend", () => note.classList.remove("is-swinging"));
   }
@@ -390,11 +370,7 @@
       rows.forEach(({ li, tags, text }) => {
         const match = (!tag || tags.includes(tag)) && words.every((w) => text.includes(w));
         if (match) shown++;
-        if (match && li.hidden && animate && !reduceMotion()) {
-          li.classList.remove("is-entering");
-          void li.offsetWidth;
-          li.classList.add("is-entering");
-        }
+        if (match && li.hidden && animate && !reduceMotion()) replay(li, "is-entering");
         li.hidden = !match;
       });
       chips.forEach((chip) => {
@@ -408,9 +384,12 @@
       }
     }
 
+    // Only tags that have a chip count; anything else shows every post
+    const pick = (next) => (known.has(next) ? next : "");
+
     function setTag(next) {
-      tag = known.has(next) ? next : "";
-      const url = new URL(window.location.href);
+      tag = pick(next);
+      const url = new URL(location.href);
       if (tag) url.searchParams.set("tag", tag);
       else url.searchParams.delete("tag");
       history.replaceState(history.state, "", url);
@@ -428,25 +407,12 @@
       event.target.classList.remove("is-entering");
     });
 
-    const fromUrl = new URLSearchParams(window.location.search).get("tag") || "";
-    tag = known.has(fromUrl) ? fromUrl : "";
+    tag = pick(new URLSearchParams(location.search).get("tag"));
     filters.hidden = false;
     apply({ animate: false });
   }
 
-  // -------------------------------------------------------------------------
-  // Tags used to have a page of their own. Old links such as /blog/tags#rust
-  // land there, so send them on to the filtered blog list (/blog/?tag=rust).
-  // -------------------------------------------------------------------------
-  function initTagsRedirect() {
-    const link = document.querySelector("[data-tags-redirect]");
-    if (!link) return;
-    const tag = decodeURIComponent(window.location.hash.slice(1));
-    window.location.replace(link.href + (tag ? "?tag=" + encodeURIComponent(tag) : ""));
-  }
-
   function init() {
-    initTagsRedirect();
     initWindow();
     initClock();
     initPortrait();

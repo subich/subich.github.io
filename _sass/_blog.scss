@@ -108,11 +108,7 @@
   color: var(--muted);
 }
 
-// Search and tag filters sit above the list and narrow it in place
-.blog-filters[hidden] {
-  display: none;
-}
-
+// Tag chips sit under the search field and narrow the list in place
 .tag-filter {
   display: flex;
   flex-wrap: wrap;
