@@ -1,0 +1,39 @@
+name: Tag version
+
+# Tags each push to main with the next version from its conventional commits.
+# PRs are squash-merged, so the PR title is the commit subject that counts.
+# Tags pushed with GITHUB_TOKEN don't start other workflows, so this can't loop.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# One run at a time, so two quick merges can't pick the same version
+concurrency:
+  group: tag-version
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: Tag the next version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Work out the next version
+        id: next
+        run: |
+          tag=$(.github/scripts/next-version.sh)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Push the tag
+        if: steps.next.outputs.tag != ''
+        env:
+          TAG: ${{ steps.next.outputs.tag }}
+        run: |
+          git tag "$TAG" "$GITHUB_SHA"
+          git push origin "refs/tags/$TAG"
+          echo "Tagged \`${GITHUB_SHA::7}\` as **$TAG**" >> "$GITHUB_STEP_SUMMARY"
