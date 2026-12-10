@@ -1,0 +1,247 @@
+// ---------------------------------------------------------------------------
+// Banksy, an American Eskimo dog, sits on the desktop while the window is
+// closed. He's drawn on a 34 by 30 pixel grid and always stays white, in
+// either theme, like the real one.
+//
+// Motion, by principle of animation:
+// - squash and stretch, arcs: he hops in and lands with a squash
+// - anticipation: he crouches before each hop
+// - secondary action: his tail wags and he blinks while he waits
+// - follow-through: the tail keeps going after he lands
+// - exaggeration and appeal: a heart pops up when you pet him
+// ---------------------------------------------------------------------------
+
+.banksy {
+  --banksy-fur: #fff;
+  --banksy-ink: #111;
+
+  position: relative;
+  align-self: center;
+  margin: 20px 0 0;
+  padding: 18px 6px 2px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.banksy-art {
+  display: block;
+  width: 68px;
+  height: 60px;
+  overflow: visible;
+  shape-rendering: crispEdges;
+  transform-origin: 50% 100%;
+}
+
+.banksy-fur {
+  fill: var(--banksy-fur);
+}
+
+.banksy-ink {
+  fill: var(--banksy-ink);
+}
+
+.banksy-lids {
+  visibility: hidden;
+}
+
+.banksy-tail {
+  transform-box: view-box;
+  transform-origin: 24.5px 21.5px;
+}
+
+.banksy-heart {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14px;
+  height: 12px;
+  margin-left: -7px;
+  fill: var(--accent);
+  shape-rendering: crispEdges;
+  opacity: 0;
+  pointer-events: none;
+}
+
+// Waiting: wag now and then, blink now and then. The two loops have
+// different lengths so they don't fall into step.
+.motion-ok .banksy:not([hidden]) {
+  .banksy-tail {
+    animation: banksy-wag 3.2s var(--ease-in-out) 0.4s infinite;
+  }
+
+  .banksy-eyes {
+    animation: banksy-blink 4.7s steps(1) 1.2s infinite;
+  }
+
+  .banksy-lids {
+    animation: banksy-lids 4.7s steps(1) 1.2s infinite;
+  }
+}
+
+.motion-ok .banksy.is-arriving .banksy-art {
+  animation: banksy-arrive 620ms var(--ease-out) both;
+}
+
+.motion-ok .banksy.is-hopping {
+  .banksy-art {
+    animation: banksy-hop 560ms linear both;
+  }
+
+  .banksy-tail {
+    animation: banksy-wag-happy 280ms var(--ease-in-out) 3;
+  }
+}
+
+.banksy.is-happy .banksy-heart {
+  opacity: 1;
+}
+
+.motion-ok .banksy.is-happy .banksy-heart {
+  animation: banksy-heart 900ms var(--ease-out) both;
+}
+
+// Arc and squash and stretch: up from the floor, then land and settle
+@keyframes banksy-arrive {
+  0% {
+    transform: translateY(14px) scale(1, 0.6);
+    opacity: 0;
+  }
+
+  45% {
+    transform: translateY(-8px) scale(0.92, 1.1);
+    opacity: 1;
+  }
+
+  70% {
+    transform: translateY(0) scale(1.12, 0.86);
+  }
+
+  85% {
+    transform: translateY(0) scale(0.97, 1.03);
+  }
+
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+// Anticipation, then the hop: crouch, stretch up, squash on landing
+@keyframes banksy-hop {
+  0% {
+    transform: none;
+    animation-timing-function: var(--ease-in-out);
+  }
+
+  18% {
+    transform: scale(1.1, 0.84);
+    animation-timing-function: var(--ease-out);
+  }
+
+  50% {
+    transform: translateY(-14px) scale(0.94, 1.08);
+    animation-timing-function: var(--ease-in);
+  }
+
+  74% {
+    transform: scale(1.12, 0.86);
+    animation-timing-function: var(--ease-out);
+  }
+
+  88% {
+    transform: scale(0.98, 1.02);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes banksy-wag {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+
+  8%,
+  24% {
+    transform: rotate(10deg);
+  }
+
+  16%,
+  32% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes banksy-wag-happy {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  25% {
+    transform: rotate(14deg);
+  }
+
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes banksy-blink {
+  0%,
+  100% {
+    visibility: visible;
+  }
+
+  96% {
+    visibility: hidden;
+  }
+}
+
+@keyframes banksy-lids {
+  0%,
+  100% {
+    visibility: hidden;
+  }
+
+  96% {
+    visibility: visible;
+  }
+}
+
+// The heart floats up and fades, easing out
+@keyframes banksy-heart {
+  0% {
+    transform: translateY(8px) scale(0.4);
+    opacity: 0;
+  }
+
+  30% {
+    transform: translateY(0) scale(1.15);
+    opacity: 1;
+  }
+
+  70% {
+    transform: translateY(-6px) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-12px) scale(1);
+    opacity: 0;
+  }
+}
