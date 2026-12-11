@@ -7,9 +7,7 @@
     "format:check": "prettier --check .",
     "lint": "npm run lint:js && npm run lint:css",
     "lint:js": "eslint .",
-    "lint:css": "stylelint \"**/*.scss\"",
-    "build": "bundle exec jekyll build",
-    "test": "npm run build && bundle exec htmlproofer ./_site --disable-external"
+    "lint:css": "stylelint \"**/*.scss\""
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

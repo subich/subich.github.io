@@ -24,11 +24,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Check formatting (Prettier)
-        run: npm run format:check
-      - name: Lint JavaScript (ESLint)
-        run: npm run lint:js
-      - name: Lint SCSS (Stylelint)
-        run: npm run lint:css
+        run: make format-check
+      - name: Lint JavaScript and SCSS (ESLint, Stylelint)
+        run: make lint
 
   test:
     name: Build and test
@@ -45,7 +43,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-      - name: Build with the github-pages gem
-        run: bundle exec jekyll build
-      - name: Check links, images and scripts (html-proofer)
-        run: bundle exec htmlproofer ./_site --disable-external
+      # Builds with the github-pages gem, then checks links, images and scripts.
+      # RUBY= skips the Makefile's mise prefix, since setup-ruby already provides Ruby.
+      - name: Build and check the site (Jekyll, html-proofer)
+        run: make test RUBY=
