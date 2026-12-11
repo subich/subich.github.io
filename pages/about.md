@@ -15,6 +15,14 @@ Today I build tools at Clearsense that archive healthcare data from many differe
 systems. Before I wrote code full time, I coordinated supply chain data for retail store
 builds, so I'm at home talking with the people a system is for and then building it.
 
+## Now
+
+_Updated December 2026_
+
+- **At work:** [what you're building at Clearsense this month]
+- **Learning:** [a language, tool or book you're into right now]
+- **Training for:** [your next race or running goal]
+
 <div class="panels">
 {% include about/skills.html source=site.data.skills %}
 </div>
@@ -24,5 +32,13 @@ builds, so I'm at home talking with the people a system is for and then building
 <div class="timeline-wrap">
 {% include about/timeline.html %}
 </div>
+
+## Outside work
+
+Away from the keyboard, I keep a daily running streak and train for half marathons, and I curl at
+Columbus Curling Club. I live in Columbus, Ohio, with Banksy, my American Eskimo dog. Close this
+window and he'll come say hi.
+
+I'm always up for talking about running, curling, old Macs or messy data problems.
 
 The quickest way to reach me is email: [{{ site.author.email }}](mailto:{{ site.author.email }}).
