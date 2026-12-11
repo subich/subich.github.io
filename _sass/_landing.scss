@@ -77,9 +77,16 @@
 }
 
 .hello-description {
-  margin: 0 0 18px;
+  margin: 0 0 6px;
   color: var(--muted);
   font-size: 1.05rem;
+}
+
+// One line about life outside work, under the job description
+.hello-aside {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 // A sticky note for the tagline. It hangs at a tilt and swings on hover,
