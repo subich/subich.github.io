@@ -40,8 +40,8 @@ builds, so I'm at home talking with the people a system is for and then building
 
 Away from the keyboard, I keep a daily running streak, train for half marathons and curl at
 Columbus Curling Club. I'm also into soccer, baking, cooking, gardening and music. I live in
-Columbus, Ohio, with my fiancée and my American Eskimo dog. Close this window and the dog will
-come say hi.
+Columbus, Ohio, with my fiancée and my American Eskimo dog. Close this window and he'll come say
+hi!
 
 I'm always up for talking about any of it, or about old Macs and messy data problems.
 
