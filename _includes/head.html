@@ -28,7 +28,11 @@
   <title>{{ title | escape }}</title>
   <meta name="description" content="{{ description }}">
 
-  <link rel="shortcut icon" type="image/x-icon" href="{{ '/assets/favicon.ico' | relative_url }}">
+  <!-- Icons: the menu bar's pixel sparkle, as SVG with ICO and PNG fallbacks -->
+  <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" sizes="32x32">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+  <link rel="manifest" href="{{ '/assets/site.webmanifest' | relative_url }}">
 
   <!-- Theme (runs before paint so the page never flashes the wrong colors) -->
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
