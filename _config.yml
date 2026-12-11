@@ -7,6 +7,11 @@ baseurl: ""
 repository: subich/subich.github.io
 open_new_tab: false # Opens external URLs (external_url) in a new tab, for posts and menu bar pages
 
+# GoatCounter analytics (https://www.goatcounter.com): the site code, the part before .goatcounter.com.
+# The count script loads only in production builds (JEKYLL_ENV=production, as on GitHub Pages) and
+# only while this is set. Leave it empty to turn analytics off.
+goatcounter: subich
+
 plugins:
   - jemoji
 

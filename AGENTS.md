@@ -80,6 +80,7 @@ install `faraday-retry` gem" is expected and harmless.
 
 - **Plugins:** `jemoji` (emoji support)
 - **Author info:** Name, email, social handles (github, linkedin, mastodon)
+- **Analytics:** `goatcounter` holds the GoatCounter site code. `_includes/head.html` adds the count script only when it is set and `JEKYLL_ENV=production`, so local builds count nothing.
 
 The menu bar lists every page that has a `weight` in its front matter, in weight order.
 A post or menu page with `external_url` links there instead (in a new tab when `open_new_tab` is true).
