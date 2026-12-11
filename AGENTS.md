@@ -12,47 +12,22 @@ Built with Jekyll (static site generator) using the `github-pages` gem for compa
 
 ## Build Commands
 
-**Always use `mise` to manage the local Ruby environment.**
-The `.tool-versions` file specifies Ruby 3.4.4.
-
-### Setup (run once or after cleaning vendor/)
+The `Makefile` holds every build, test, format and lint command, and CI calls the same targets.
+Ruby targets run through `mise` (Ruby 3.4.4 from `.tool-versions`). Run `make` to list the targets.
 
 ```bash
-mise install
-mise exec -- bundle install
-```
-
-### Build
-
-```bash
-mise exec -- bundle exec jekyll build
-```
-
-Output goes to `_site/` directory.
-Build takes ~0.2 seconds.
-
-### Local Development Server
-
-```bash
-mise exec -- bundle exec jekyll serve
-```
-
-Serves at <http://127.0.0.1:4000/> with auto-regeneration enabled.
-
-### Clean Build
-
-```bash
-rm -rf _site .jekyll-cache .sass-cache
-mise exec -- bundle exec jekyll build
+make install   # once, or after cleaning vendor/: Ruby, gems and npm tools
+make serve     # http://127.0.0.1:4000/ with auto-regeneration
+make build     # builds into _site/ in about 0.2 seconds
+make clean     # removes _site/ and the Jekyll and Sass caches
+make format    # rewrites files with Prettier
 ```
 
 ## Validation
 
-1. **Build must succeed** - Run `mise exec -- bundle exec jekyll build` and verify exit code 0
-2. **Check for Liquid errors** - Build output shows errors if templates have syntax issues
-3. **Verify `_site/` output** - Key pages should exist: `_site/index.html`, `_site/about/index.html`, `_site/blog/index.html`
-4. **Format and lint** - Run `npm install` once, then `npm run format` and `npm run lint` before committing
-5. **Test the built site** - `mise exec -- npm test` builds `_site/` and runs html-proofer on it
+1. **Run `make check`** before committing. It runs what CI runs: Prettier's format check, ESLint, Stylelint,
+   the Jekyll build, and html-proofer on `_site/`. Build output shows Liquid errors if a template is broken.
+2. **Verify `_site/` output** - Key pages should exist: `_site/index.html`, `_site/about/index.html`, `_site/blog/index.html`
 
 **Note:** The warning "To use retry middleware with Faraday v2.0+,
 install `faraday-retry` gem" is expected and harmless.
@@ -94,8 +69,9 @@ install `faraday-retry` gem" is expected and harmless.
 │   ├── about.md         # About page (permalink: /about/)
 │   ├── blog.html        # Blog listing with search and tag filters
 │   └── 404.html
+├── Makefile             # Every build, test, format and lint command (local and CI)
 ├── Gemfile              # Ruby dependencies (github-pages gem, html-proofer for tests)
-├── package.json         # Prettier, ESLint and Stylelint, with npm scripts for each check
+├── package.json         # Prettier, ESLint and Stylelint, run through the Makefile
 ├── .tool-versions       # mise/asdf Ruby version (3.4.4)
 └── CNAME                # Custom domain (subich.dev)
 ```
