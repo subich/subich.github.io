@@ -1,0 +1,9 @@
+# The "Now" sticky note on the About page. Change `updated` whenever the items change.
+updated: December 2026
+items:
+  - label: At work
+    text: "[what you're building at Clearsense this month]"
+  - label: Learning
+    text: "[a language, tool or book you're into right now]"
+  - label: Training for
+    text: "[your next race or running goal]"

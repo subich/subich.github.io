@@ -109,3 +109,59 @@
 .timeline-description {
   margin: 0;
 }
+
+// "Now": a Stickies note pinned under the intro. It hangs at a slight tilt
+// and straightens when you look at it (anticipation and ease, principles 2 and 6).
+.now-note {
+  max-width: 440px;
+  margin: 2em 0;
+  padding: 12px 18px 14px;
+  background: var(--note);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+  transform: rotate(-1deg);
+  transform-origin: 50% 0;
+  transition:
+    transform var(--t-slow) var(--ease-spring),
+    box-shadow var(--t-med) var(--ease-out);
+
+  &:hover {
+    transform: rotate(0deg) translateY(-2px);
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+}
+
+.markdown-body .now-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.now-updated {
+  margin: 0 0 10px;
+  font-family: $font-chrome;
+  font-size: 14px;
+}
+
+.now-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+  margin: 0;
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @media (max-width: $bp-small) {
+    grid-template-columns: 1fr;
+    gap: 0;
+
+    dd {
+      margin-bottom: 6px;
+    }
+  }
+}
