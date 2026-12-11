@@ -37,11 +37,11 @@ install `faraday-retry` gem" is expected and harmless.
 ```
 ├── _config.yml          # Jekyll configuration (site title, author, plugins, nav)
 ├── _data/               # YAML data files
-│   ├── skills.yml       # Skill panels for About page
+│   ├── skills.yml       # Skill chips for About page
 │   ├── timeline.yml     # Work history for About page
 │   └── social-media.yml # Social links config
 ├── _includes/           # Reusable HTML partials
-│   ├── about/           # About page components (skills.html, timeline.html)
+│   ├── about/           # About page components (now.html, skills.html, timeline.html)
 │   ├── blog/            # Blog components (index.html, post-card.html, search.html)
 │   ├── head.html        # <head>: theme script, Pixelify Sans font, stylesheet, site.js
 │   ├── icons.svg        # Pixel-art icon sprite (<symbol id="icon-…">)

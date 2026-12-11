@@ -1,10 +1,12 @@
-{% for category in include.source %}
-  <section class="panel">
-    <h2 class="panel-title">{{ category.section_name }}</h2>
-    <ul class="panel-list">
+{%- comment -%} Skills from _data/skills.yml as rows of chips, one row per group {%- endcomment -%}
+<section class="about-skills" aria-labelledby="skills-title">
+  <h2 id="skills-title">What I work with</h2>
+  {%- for category in include.source %}
+    <h3 class="skills-group">{{ category.section_name }}</h3>
+    <ul class="chip-list">
       {%- for entry in category.entries %}
-        <li>{{ entry.name }}</li>
+        <li class="chip">{{ entry.name }}</li>
       {%- endfor %}
     </ul>
-  </section>
-{% endfor %}
+  {%- endfor %}
+</section>

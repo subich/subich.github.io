@@ -1,0 +1,9 @@
+# The "Now" sticky note on the About page. Change `updated` whenever the items change.
+updated: December 2026
+items:
+  - label: Building
+    text: Operational AI agents and tools at Clearsense
+  - label: Learning
+    text: Software factories and context engineering
+  - label: Training for
+    text: The Brooklyn Half Marathon
